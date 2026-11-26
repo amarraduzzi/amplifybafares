@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020F20">
+<link rel="manifest" href="manifest.json">
+<title>Ba Fares Découverte</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: één kolom van max 640px, vaste onderbalk met 6 tabs, kaarten alleen voor items die je aantikt of invult. Donker-eerst (Amplify navy), licht als variant. */
+:root{
+  --bg:#020F20; --surface:#071B36; --surface2:#0B2646; --ink:#ECF2FA; --muted:#8CA0BE; --line:#1A3558;
+  --brand:#05B962; --brand-hi:#26D07D; --on-brand:#001E3E; --warn:#F2AD46; --danger:#F46363; --ok:#2DD4BF;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F3F6FA; --surface:#FFFFFF; --surface2:#EAF0F7; --ink:#001E3E; --muted:#56688A; --line:#CBD7E6;
+  --brand:#00874B; --brand-hi:#05B962; --on-brand:#FFFFFF; --warn:#B26A00; --danger:#E5383B; --ok:#0E7A74; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F3F6FA; --surface:#FFFFFF; --surface2:#EAF0F7; --ink:#001E3E; --muted:#56688A; --line:#CBD7E6;
+  --brand:#00874B; --brand-hi:#05B962; --on-brand:#FFFFFF; --warn:#B26A00; --danger:#E5383B; --ok:#0E7A74; color-scheme:light}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:640px;margin:0 auto}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 8px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px;line-height:1.2}
+.brand small{display:block;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:10.5px}
+.brand b{color:var(--brand-hi)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 10px;font:600 12px var(--font);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+h1{font-size:24px;line-height:1.2;margin:14px 0 4px;font-weight:800;text-wrap:balance}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;font-weight:700}
+h3{font-size:15px;margin:0;font-weight:700}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 120px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hero{background:var(--surface2);border:1px solid var(--brand);border-radius:14px;padding:16px}
+.hero .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-hi);font-weight:700}
+.nudge{border-left:3px solid var(--warn);background:var(--surface);padding:10px 12px;border-radius:0 10px 10px 0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand-hi)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:500 15px var(--font);min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand-hi);outline-offset:1px}
+.btn{background:var(--brand);color:var(--on-brand);border:0;border-radius:10px;padding:12px 16px;font:700 14px var(--font);cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 11px;min-height:34px;font-size:12.5px}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:8px 13px;font:600 13px var(--font);cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.chip.c-bad[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--danger);border-color:var(--danger)}.pill.mid{color:var(--warn);border-color:var(--warn)}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step input[type=checkbox]{width:24px;height:24px;min-height:0;margin-top:2px;accent-color:var(--brand);flex:none}
+.step.done h3{color:var(--muted);text-decoration:line-through}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--brand-hi)}
+ul.q{margin:8px 0;padding-left:20px}ul.q li{margin-bottom:4px}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item>div{min-width:0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.scroll{overflow-x:auto}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:flex;gap:2px;z-index:20}
+nav.tabs button{flex:1;min-width:0;background:transparent;border:0;color:var(--muted);font:600 10.5px var(--font);padding:8px 2px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--brand-hi);background:var(--surface2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--brand);color:var(--on-brand);padding:9px 16px;border-radius:99px;font-weight:700;font-size:13px;z-index:30}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:11.5px;max-height:200px;overflow:auto;margin:8px 0 0}
+@media (prefers-reduced-motion:no-preference){.hero{transition:border-color .2s}}
+nav.tabs{overflow-x:auto}nav.tabs button{flex:0 0 auto;min-width:66px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><small>Amplify · Ba Fares</small>Découverte <b>·</b> 30 nov 2026</div>
+    <div class="seg" role="group" aria-label="Taal / Langue">
+      <button id="lang-nl" type="button" aria-pressed="true">NL</button>
+      <button id="lang-fr" type="button" aria-pressed="false">FR</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Menu"></nav>
+
+<script>
+(function(){
+"use strict";
+/* ---------- tekst ---------- */
+var L={
+nl:{tabs:{guide:"Parcours",log:"Uurlog",team:"Team",flow:"Kelder",issues:"Problemen",data:"Export"},
+ sites:{old:"Ba Fares oud pand",new:"Ba Fares nieuw pand",cellar:"Kelder (nieuw pand)"},
+ days:["Ma","Di","Wo","Do","Vr","Za","Zo"],
+ crowd:{calm:"Rustig",normal:"Normaal",full:"Vol"},
+ impact:{low:"Laag",mid:"Midden",high:"Hoog"},
+ skills:{cash:"Kassa",serve:"Bediening",cook:"Koken",pastry:"Pâtisserie",carry:"Transport",open:"Kan openen"}},
+fr:{tabs:{guide:"Parcours",log:"Heures",team:"Équipe",flow:"Sous-sol",issues:"Problèmes",data:"Export"},
+ sites:{old:"Ba Fares ancien local",new:"Ba Fares nouveau local",cellar:"Sous-sol (nouveau local)"},
+ days:["Lu","Ma","Me","Je","Ve","Sa","Di"],
+ crowd:{calm:"Calme",normal:"Normal",full:"Plein"},
+ impact:{low:"Faible",mid:"Moyen",high:"Élevé"},
+ skills:{cash:"Caisse",serve:"Service",cook:"Cuisine",pastry:"Pâtisserie",carry:"Transport",open:"Peut ouvrir"}}
+};
+var T={
+nl:{start:"Start over",days_to:"dagen tot de start op maandag 30 november",started:"Je bent gestart. Vandaag is dag",
+ now:"Nu doen",next:"Volgende stap",all_done:"Alle stappen zijn afgevinkt. Exporteer je data en bespreek het weekrapport.",
+ progress:"Voortgang",steps_done:"stappen klaar",open_tab:"Open",mark_done:"Klaar",notes:"Mijn notities",why:"Waarom",questions:"Vragen om te stellen",
+ n_log:"Je hebt nog geen uur gelogd. Begin met het huidige uur.",n_log_miss:"Uur %h:00 is nog niet gelogd voor %s.",n_log_ok:"Je uurlog is bij.",n_team:"Nog niemand in Team. Maak eerst een kaart voor elke medewerker die je ontmoet.",n_flow:"Nog geen leveringen uit de kelder genoteerd.",
+ log_t:"Uurlogboek",log_s:"Eén scherm, tien seconden per uur.",site:"Zaak",date:"Datum",hour:"Uur",staff:"Aantal medewerkers aanwezig",crowd:"Drukte",state:"Status",open:"Open",closed:"Dicht",
+ why_closed:"Waarom dicht?",r_staff:"Geen personeel",r_prod:"Geen product",r_owner:"Eigenaar besloot",r_other:"Anders",out:"Wat is op of ontbreekt?",note:"Notitie",save:"Opslaan",saved:"Opgeslagen",
+ log_list:"Laatste registraties",del:"Verwijder",none:"Nog niets.",
+ team_t:"Medewerkers",team_s:"Eén kaart per persoon. Het overzicht per dag bouwt zich vanzelf op.",name:"Naam",place:"Plek",role:"Rol",days_w:"Werkdagen",hours_w:"Uren per week",pay:"Loon (DH per maand)",since:"Sinds (jaar)",skills:"Kan",left:"Al vertrokken (stopte, reden in notitie)",
+ cover:"Bezetting per plek en dag",persons:"personen",
+ flow_t:"Kelder naar de zaken",flow_s:"Elke levering: wat, hoeveel, wanneer, wie droeg.",product:"Product",qty:"Hoeveelheid",dest:"Bestemming",dep:"Vertrek",arr:"Aankomst",who:"Wie droeg",late:"Te laat of te weinig geleverd",
+ iss_t:"Probleemlijst",iss_s:"Noteer elk probleem op het moment dat je het ziet. Wekelijks sorteren op impact.",issue:"Probleem",impact:"Impact",
+ data_t:"Inzicht en export",assume:"Aanname: omzetverlies per gesloten uur (DH)",closed_h:"Gesloten uren gelogd",lost:"Geschatte gemiste omzet",avg_staff:"Gemiddeld aantal medewerkers per uur",
+ hourly:"Gemiddelde bezetting per uur",csv_copy:"Kopieer CSV",csv_dl:"Download CSV",backup:"Back-up (alles)",restore:"Herstel uit back-up",paste_here:"Plak hier je back-up",restore_btn:"Herstel",copied:"Gekopieerd",
+ dl_note:"Download werkt alleen in het losse bestand. In de gedeelde pagina gebruik je Kopieer.",reset:"Alles wissen",reset_sure:"Tik nogmaals om alles te wissen",
+ rows:"regels"},
+fr:{start:"Recommencer",days_to:"jours avant le début, lundi 30 novembre",started:"C'est parti. Aujourd'hui, jour",
+ now:"À faire maintenant",next:"Étape suivante",all_done:"Toutes les étapes sont cochées. Exportez vos données et préparez le rapport de la semaine.",
+ progress:"Progression",steps_done:"étapes faites",open_tab:"Ouvrir",mark_done:"Fait",notes:"Mes notes",why:"Pourquoi",questions:"Questions à poser",
+ n_log:"Aucune heure enregistrée. Commencez par l'heure actuelle.",n_log_miss:"L'heure %h:00 n'est pas encore enregistrée pour %s.",n_log_ok:"Le journal horaire est à jour.",n_team:"Personne dans Équipe. Créez une fiche pour chaque personne rencontrée.",n_flow:"Aucune livraison du sous-sol notée.",
+ log_t:"Journal horaire",log_s:"Un écran, dix secondes par heure.",site:"Lieu",date:"Date",hour:"Heure",staff:"Nombre de personnes présentes",crowd:"Affluence",state:"État",open:"Ouvert",closed:"Fermé",
+ why_closed:"Pourquoi fermé ?",r_staff:"Pas de personnel",r_prod:"Pas de produit",r_owner:"Décision du patron",r_other:"Autre",out:"Qu'est-ce qui manque ou est fini ?",note:"Note",save:"Enregistrer",saved:"Enregistré",
+ log_list:"Derniers relevés",del:"Supprimer",none:"Rien pour l'instant.",
+ team_t:"Employés",team_s:"Une fiche par personne. La vue par jour se construit seule.",name:"Nom",place:"Lieu",role:"Rôle",days_w:"Jours travaillés",hours_w:"Heures par semaine",pay:"Salaire (DH par mois)",since:"Depuis (année)",skills:"Sait faire",left:"Déjà parti (raison en note)",
+ cover:"Présence par lieu et par jour",persons:"pers.",
+ flow_t:"Du sous-sol vers les points de vente",flow_s:"Chaque livraison : quoi, combien, quand, qui a porté.",product:"Produit",qty:"Quantité",dest:"Destination",dep:"Départ",arr:"Arrivée",who:"Qui a porté",late:"Livré en retard ou en quantité insuffisante",
+ iss_t:"Liste des problèmes",iss_s:"Notez chaque problème au moment où vous le voyez. Triez par impact chaque semaine.",issue:"Problème",impact:"Impact",
+ data_t:"Analyse et export",assume:"Hypothèse : chiffre perdu par heure fermée (DH)",closed_h:"Heures fermées relevées",lost:"Chiffre d'affaires perdu estimé",avg_staff:"Nombre moyen de personnes par heure",
+ hourly:"Présence moyenne par heure",csv_copy:"Copier le CSV",csv_dl:"Télécharger le CSV",backup:"Sauvegarde (tout)",restore:"Restaurer une sauvegarde",paste_here:"Collez ici votre sauvegarde",restore_btn:"Restaurer",copied:"Copié",
+ dl_note:"Le téléchargement ne marche que dans le fichier autonome. Dans la page partagée, utilisez Copier.",reset:"Tout effacer",reset_sure:"Touchez encore pour tout effacer",
+ rows:"lignes"}
+};
+
+/* ---------- parcours ---------- */
+var STEPS=[
+{id:"s0a",ph:0,tab:"data",
+ nl:["Menu omzetten naar productlijst","Zonder productlijst weet je niet wat je observeert. Per product: categorie, prijs, waar gemaakt (kelder of ter plaatse), wanneer verkocht. Open bafares.pages.dev en tik of plak het over. Gebruik daarna de Amplify-menu-import."],
+ fr:["Transformer le menu en liste de produits","Sans liste de produits, impossible de savoir quoi observer. Par produit : catégorie, prix, lieu de fabrication (sous-sol ou sur place), moment de vente. Ouvrez bafares.pages.dev puis recopiez. Utilisez ensuite l'import de menu Amplify."]},
+{id:"s0b",ph:0,tab:"team",
+ nl:["Eerste gesprek met Ba Fares","Het gesprek bepaalt waar je zoekt. Laat hem vertellen en schrijf zijn eigen woorden op.","Wie werkt waar, en wie is de afgelopen jaren vertrokken?|Wanneer sluit welk pand precies, en wat denkt hij dat de reden is?|Wat maakt de kelder, voor wie, en wie beslist hoeveel?|Wat gaat er elke week mis, en wat gebeurt er dan?|Wie telt de kas en wie bestelt bij de leveranciers?|Welke producten zijn het belangrijkst voor hem en voor de klant?"],
+ fr:["Premier entretien avec Ba Fares","L'entretien dirige votre recherche. Laissez-le parler et notez ses propres mots.","Qui travaille où, et qui est parti ces dernières années ?|Quand exactement chaque local ferme-t-il, et quelle en est la raison selon lui ?|Que produit le sous-sol, pour qui, et qui décide des quantités ?|Qu'est-ce qui va mal chaque semaine, et que se passe-t-il alors ?|Qui compte la caisse et qui commande chez les fournisseurs ?|Quels produits comptent le plus pour lui et pour les clients ?"]},
+{id:"s0m",ph:0,tab:"menu",
+ nl:["Menu nalopen en productieplek invullen","Het menu staat al in de app. Loop het met de eigenaar door: waar wordt elk product gemaakt (kelder, ter plaatse of ingekocht), wat kost het en wat is het recept.","Welke producten maakt de kelder?|Welke producten zijn er alleen op bepaalde dagen?|Welke producten verkopen het best?"],
+ fr:["Relire le menu et indiquer le lieu de production","Le menu est déjà dans l'app. Parcourez-le avec le patron : où chaque produit est fait (sous-sol, sur place ou acheté), son coût et sa recette.","Quels produits fait le sous-sol ?|Quels produits n'existent que certains jours ?|Quels produits se vendent le mieux ?"]},
+{id:"s1a",ph:1,tab:"log",
+ nl:["Dag 1 tot 3: loop mee in het oude pand","Observeer van openen tot sluiten. Log elk uur. Zorg dat er minstens één vrijdag en één weekenddag tussen zit."],
+ fr:["Jours 1 à 3 : suivre l'ancien local","Observez de l'ouverture à la fermeture. Relevez chaque heure. Incluez au moins un vendredi et un jour de week-end."]},
+{id:"s1b",ph:1,tab:"log",
+ nl:["Dag 4 tot 6: loop mee in het nieuwe pand","Zelfde methode, zelfde uren. Zo kun je de twee panden naast elkaar leggen."],
+ fr:["Jours 4 à 6 : suivre le nouveau local","Même méthode, mêmes heures. Vous pourrez comparer les deux locaux."]},
+{id:"s1c",ph:1,tab:"log",
+ nl:["Leg het exacte sluitmoment vast","Het dichtgaan van een pand is je kernprobleem. Noteer per keer het uur, de reden (personeel, product of besluit) en wie het besliste."],
+ fr:["Noter le moment exact de fermeture","La fermeture est le problème central. Notez l'heure, la raison (personnel, produit ou décision) et qui a décidé."]},
+{id:"s1d",ph:1,tab:"flow",
+ nl:["Volg de kelder een volledige productiedag","Sta er bij voordat het werk begint. Noteer wie wat maakt, hoe laat, hoeveel, en hoe het naar de twee panden gaat."],
+ fr:["Suivre le sous-sol une journée complète de production","Soyez là avant le début du travail. Notez qui fait quoi, à quelle heure, en quelle quantité et comment cela part vers les deux locaux."]},
+{id:"s2a",ph:2,tab:"team",
+ nl:["Medewerkerskaart voor iedereen","Naam, plek, rol, dagen, uren, loon, vaardigheden en sinds wanneer. Vraag per persoon of hij of zij ook in het andere pand kan werken."],
+ fr:["Une fiche pour chaque employé","Nom, lieu, rôle, jours, heures, salaire, compétences, ancienneté. Demandez à chacun s'il peut aussi travailler dans l'autre local."]},
+{id:"s2b",ph:2,tab:"talk",
+ nl:["Gesprek met de oudste koks en de kelderploeg","Zij kennen de recepten. Neem ze nu op, voordat die kennis weg is.","Wat zet je op de lijst voor morgen en op basis waarvan?|Wat doe je als je te laat bent met een product?|Welke recepten staan alleen in jouw hoofd?|Wat gooi je weg, en hoeveel?|Wie draagt het naar de panden, en hoe laat?"],
+ fr:["Entretien avec les plus anciens cuisiniers et l'équipe du sous-sol","Ils connaissent les recettes. Notez-les maintenant, avant que ce savoir ne disparaisse.","Que prévoyez-vous pour demain et sur quelle base ?|Que faites-vous quand un produit est en retard ?|Quelles recettes ne sont que dans votre tête ?|Que jetez-vous, et combien ?|Qui porte vers les locaux, et à quelle heure ?"]},
+{id:"s2c",ph:2,tab:"talk",
+ nl:["Gesprek met een ober en een kassier","Zij zien wat de eigenaar niet ziet. Vraag steeds: wat gaat er elke week mis en wat gebeurt er dan?","Wat is er vaak op voor de klant komt?|Wat vragen klanten waar we geen antwoord op hebben?|Hoe wordt de dag geteld en afgesloten?|Wanneer ben je alleen en wat gebeurt er dan?"],
+ fr:["Entretien avec un serveur et un caissier","Ils voient ce que le patron ne voit pas. Demandez toujours : qu'est-ce qui va mal chaque semaine et que se passe-t-il alors ?","Qu'est-ce qui manque souvent avant l'arrivée du client ?|Que demandent les clients sans réponse possible ?|Comment la journée est-elle comptée et clôturée ?|Quand êtes-vous seul(e) et que se passe-t-il alors ?"]},
+{id:"s2d",ph:2,tab:"buy",
+ nl:["Inkoop en leveranciers in kaart","Wat, bij wie, hoe vaak, prijs, contant of op krediet, wie bestelt. Noteer afwijkingen als probleem."],
+ fr:["Cartographier achats et fournisseurs","Quoi, chez qui, à quelle fréquence, prix, comptant ou à crédit, qui commande. Notez les écarts comme problèmes."]},
+{id:"s2e",ph:2,tab:"cash",
+ nl:["Geld in kaart: dagomzet en vaste kosten","Noteer hoe de dag wordt geteld en wie de kas beheert. Voeg huur, lonen en leveranciers toe als vaste kosten.","Wie telt de kas en hoe laat?|Zijn er verschillen en hoe vaak?|Wat zijn de grootste vaste kosten?"],
+ fr:["Cartographier l'argent : recettes et charges fixes","Notez comment la journée est comptée et qui gère la caisse. Ajoutez loyer, salaires et fournisseurs comme charges fixes.","Qui compte la caisse et à quelle heure ?|Y a-t-il des écarts et à quelle fréquence ?|Quelles sont les plus grosses charges fixes ?"]},
+{id:"s3a",ph:3,tab:"data",
+ nl:["Bereken de gemiste omzet per gesloten uur","Pas de aanname van 500 DH per uur aan op de echte uurpatronen. Het getal komt op het tabblad Export."],
+ fr:["Calculer le chiffre perdu par heure fermée","Ajustez l'hypothèse de 500 DH par heure avec les vrais profils horaires. Le chiffre apparaît dans l'onglet Export."]},
+{id:"s3b",ph:3,tab:"issues",
+ nl:["Sorteer de probleemlijst op impact","Zoek de oorzaak achter de oorzaak. Sluiting door personeelsgebrek kan een productie-, loon- of wervingsprobleem zijn."],
+ fr:["Trier la liste des problèmes par impact","Cherchez la cause de la cause. Une fermeture pour manque de personnel peut être un problème de production, de salaire ou de recrutement."]},
+{id:"s3c",ph:3,tab:"data",
+ nl:["Maak het weekrapport en bespreek het met Ba Fares","Exporteer de CSV-bestanden. Leg per proces uit wat je zag en wat je voorstelt. Daarna richt je het Amplify-systeem in."],
+ fr:["Rédiger le rapport de la semaine et le présenter à Ba Fares","Exportez les CSV. Pour chaque processus, expliquez ce que vous avez vu et ce que vous proposez. Ensuite, configurez le système Amplify."]}
+];
+var PH={nl:["Voorbereiding","Week 1: observeren","Gesprekken","Verbinden en rapport"],fr:["Préparation","Semaine 1 : observer","Entretiens","Relier et rapporter"]};
+var START=new Date("2026-11-30T00:00:00");
+
+var MENU=[["Petit-déjeuner", "Sbah Mbrouk~42", "Chamali~44", "Berbère~45", "Fassi~49", "Ba Fares~55"], ["Omelettes", "Omelette Nature~18", "Omelette Fromage~24", "Omelette Fromage Luncheon~28", "Omelette Khlii (Tajine)~32", "Omelette Taktouka~24", "Omelette Luncheon~24", "Omelette Épinard~24"], ["Harcha & Rghifa", "Harcha Jben et Fromage Rouge~16", "Harcha Nutella~12", "Harcha Beurre et Miel~10", "Rghifa Jben et Fromage Rouge~18", "Rghifa Nutella~14", "Rghifa Khlii~9", "Rghifa Beurre et Miel~12", "Rghifa Kiri Luncheon~15", "Rghifa Fromage Rouge et Luncheon~20", "Rghifa Jben et Luncheon~17", "Rghifa Fromage Rouge~16"], ["Crêpes", "Crêpe Nutella~25", "Crêpe Nutella Banane~30", "Crêpe Oreo~30", "Crêpe Kunafa Pistache~35", "Crêpe Poulet~35", "Crêpe Fromage Charcuterie~38"], ["Salés", "Briwat Poulet Citron~16", "Pastilla Fruits de Mer~30", "Pastilla Poulet~25", "Tranche Pizza~14", "Quiche~13", "Sandwich Poulet Épinard~23", "Nems Poulet Épinard Fromage~16", "Nems Viande Hachée~16"], ["Laitier", "Mhalabia~15", "Yaourt Fruit~10", "Yaourt Bafares~9", "Rayeb Chantilly~9", "Zabadi~8", "Konafa à la Crème~15", "Flan Caramel~9", "Cheese Cake~15"], ["Beldi", "Harira Complet (chaque soir)~15", "Rfissa (mercredi)~60", "Couscous Poulet (vendredi)~55", "Couscous Viande (vendredi)~60"], ["Jus", "Jus Orange~18", "Jus Carotte~22", "Jus Banane~18", "Jus Pomme~18", "Jus Fraise~25", "Jus Panaché~25", "Jus Ananas~25", "Jus Mangue~25", "Jus Panaché Fruit Sec~30", "Jus Avocat~25", "Jus Avocat Fruit Sec~30", "Jus Panaché Orange Fruit Sec~30"], ["Boissons", "Thé Marocain~13", "Thé Chamali~7", "Café Crème~13", "Chocolat Chaud~13", "Thé Lipton~12", "Verveine~12"], ["Suppléments", "Jben~6", "Beurre~6", "Amlou~5", "Miel~4", "Huile d'Olive~5", "Olive Noire~5", "Fromage~3", "Luncheon~6", "Fromage Rouge~8", "Fromage Kiri~3", "Charcuterie~8", "Nutella~10"]];
+function seed(){var a=[],n=0;MENU.forEach(function(c){c.slice(1).forEach(function(s){var p=s.split("~");a.push({id:"m"+(n++),cat:c[0],name:p[0],price:+p[1],place:"",cost:"",recipe:""})})});return a}
+Object.assign(L.nl.tabs,{menu:"Menu",buy:"Inkoop",cash:"Geld",talk:"Gesprek"});
+Object.assign(L.fr.tabs,{menu:"Menu",buy:"Achats",cash:"Argent",talk:"Entretien"});
+Object.assign(T.nl,{x_menu_t:"Menu en recepten",x_menu_s:"Waar wordt elk product gemaakt, wat kost het en wat is het recept? Vul in wat je weet, de rest na je gesprekken.",x_pu:"Plek onbekend",x_pk:"Kelder",x_pn:"Ter plaatse nieuw",x_po:"Ter plaatse oud",x_pb:"Ingekocht",x_cost:"Kostprijs DH",x_recipe:"Recept / grammen",x_margin:"marge",x_filled:"producten met productieplek",x_addp:"Product toevoegen",x_cat:"Categorie",x_price:"Prijs (DH)",
+x_buy_t:"Inkoop en leveranciers",x_buy_s:"Elke leverancier of inkoopstroom: wat, hoe vaak, prijs, hoe betaald, wie bestelt.",x_sup:"Leverancier",x_what:"Wat wordt gekocht",x_freq:"Hoe vaak (dagelijks, wekelijks…)",x_uprice:"Prijs",x_cashp:"Contant",x_credit:"Op krediet",x_orders:"Wie bestelt",x_for:"Voor",
+x_cash_t:"Kas en geld",x_cash_s:"Dagomzet, vaste kosten en uitgaven. Noteer ook wie telt en wat er in de kas ontbreekt of te veel is.",x_rev:"Dagomzet",x_fix:"Vaste kost",x_exp:"Uitgave",x_amount:"Bedrag (DH)",x_by:"Wie telde of betaalde",x_tot:"Totalen",x_kind:"Soort",
+x_talk_t:"Gesprekken",x_talk_s:"Kies wie je spreekt. De vragen staan klaar. Typ de antwoorden in hun eigen woorden.",x_who:"Met wie spreek je",x_pname:"Naam",x_ans:"Antwoord"});
+Object.assign(T.fr,{x_menu_t:"Menu et recettes",x_menu_s:"Où chaque produit est fait, son coût et sa recette. Remplissez ce que vous savez, le reste après vos entretiens.",x_pu:"Lieu inconnu",x_pk:"Sous-sol",x_pn:"Sur place nouveau",x_po:"Sur place ancien",x_pb:"Acheté",x_cost:"Coût DH",x_recipe:"Recette / grammes",x_margin:"marge",x_filled:"produits avec lieu de production",x_addp:"Ajouter un produit",x_cat:"Catégorie",x_price:"Prix (DH)",
+x_buy_t:"Achats et fournisseurs",x_buy_s:"Chaque fournisseur ou flux d'achat : quoi, fréquence, prix, paiement, qui commande.",x_sup:"Fournisseur",x_what:"Ce qui est acheté",x_freq:"Fréquence (quotidien, hebdo…)",x_uprice:"Prix",x_cashp:"Comptant",x_credit:"À crédit",x_orders:"Qui commande",x_for:"Pour",
+x_cash_t:"Caisse et argent",x_cash_s:"Recettes, charges fixes et dépenses. Notez aussi qui compte et ce qui manque ou dépasse dans la caisse.",x_rev:"Recette du jour",x_fix:"Charge fixe",x_exp:"Dépense",x_amount:"Montant (DH)",x_by:"Qui a compté ou payé",x_tot:"Totaux",x_kind:"Type",
+x_talk_t:"Entretiens",x_talk_s:"Choisissez la personne. Les questions sont prêtes. Notez les réponses dans ses propres mots.",x_who:"Avec qui parlez-vous",x_pname:"Nom",x_ans:"Réponse"});
+var RL={nl:{owner:"Eigenaar",cook:"Oudste kok",cellar:"Kelderploeg",waiter:"Ober",cashier:"Kassier"},fr:{owner:"Patron",cook:"Cuisinier ancien",cellar:"Équipe du sous-sol",waiter:"Serveur",cashier:"Caissier"}};
+var QS={nl:{base:["Wat gaat er elke week mis, en wat gebeurt er dan?","Hoe ziet jouw gewone dag eruit, uur voor uur?","Wat zou jij als eerste veranderen?"],
+owner:["Wanneer en waarom gaat een pand dicht, en wie beslist dat?","Hoe wordt de dagomzet geteld, wie beheert de kas en wat zijn de vaste kosten?"],
+cook:["Welke recepten staan alleen in jouw hoofd?","Wat maak je per dag, in welke hoeveelheden en voor welk pand?"],
+cellar:["Wat zet je op de lijst voor morgen en op basis waarvan?","Wat doe je als je te laat bent met een product, en wie draagt het naar de panden?"],
+waiter:["Wat is er vaak op voor de klant komt?","Wat vragen klanten waar jullie geen antwoord op hebben?"],
+cashier:["Hoe tel je de dag en wat gebeurt er bij een verschil in de kas?","Welke producten verkopen het meest, en op welk uur?"]},
+fr:{base:["Qu'est-ce qui va mal chaque semaine, et que se passe-t-il alors ?","À quoi ressemble votre journée normale, heure par heure ?","Que changeriez-vous en premier ?"],
+owner:["Quand et pourquoi un local ferme-t-il, et qui décide ?","Comment la recette du jour est-elle comptée, qui gère la caisse et quelles sont les charges fixes ?"],
+cook:["Quelles recettes ne sont que dans votre tête ?","Que faites-vous par jour, en quelles quantités et pour quel local ?"],
+cellar:["Que prévoyez-vous pour demain et sur quelle base ?","Que faites-vous quand un produit est en retard, et qui le porte vers les locaux ?"],
+waiter:["Qu'est-ce qui manque souvent avant l'arrivée du client ?","Que demandent les clients sans réponse chez vous ?"],
+cashier:["Comment comptez-vous la journée et que se passe-t-il en cas d'écart ?","Quels produits se vendent le plus, et à quelle heure ?"]}};
+/* ---------- staat ---------- */
+var KEY="bafares-decouverte-v1",mem=null;
+function blank(){return{lang:"nl",steps:{},logs:[],staff:[],flows:[],issues:[],menu:seed(),buys:[],cash:[],talks:[],loss:500,site:"old"}}
+function load(){try{var r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r))}catch(e){}return mem||blank()}
+var S=load();
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var tab="guide";
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lg(){return S.lang}
+function t(k){return T[lg()][k]}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function toast(m){var e=$("#toast");e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},1800)}
+function siteName(k){return L[lg()].sites[k]||k}
+function opts(map,sel){return Object.keys(map).map(function(k){return '<option value="'+k+'"'+(k===sel?" selected":"")+">"+esc(map[k])+"</option>"}).join("")}
+
+/* ---------- navigatie ---------- */
+var ICON={
+guide:'<svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"/><path d="m16 16 2 2 4-4"/></svg>',
+log:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+team:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.6 3 5"/></svg>',
+flow:'<svg viewBox="0 0 24 24"><path d="M12 3v14"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>',
+issues:'<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18v.5"/></svg>',
+data:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
+function renderTabs(){
+  $("#tabs").innerHTML=Object.keys(ICON).map(function(k){
+    return '<button type="button" data-tab="'+k+'"'+(k===tab?' aria-current="page"':"")+">"+ICON[k]+"<span>"+esc(L[lg()].tabs[k])+"</span></button>"}).join("");
+}
+function go(k){tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}render();window.scrollTo(0,0)}
+function render(){
+  $("#lang-nl").setAttribute("aria-pressed",lg()==="nl");$("#lang-fr").setAttribute("aria-pressed",lg()==="fr");
+  document.documentElement.lang=lg();renderTabs();
+  $("#view").innerHTML=({guide:vGuide,menu:vMenu,log:vLog,team:vTeam,flow:vFlow,buy:vBuy,cash:vCash,talk:vTalk,issues:vIssues,data:vData})[tab]();
+  bind();
+}
+
+/* ---------- parcours ---------- */
+function dayInfo(){
+  var n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),diff=Math.round((d0-START)/864e5);
+  return diff<0?(-diff)+" "+t("days_to"):t("started")+" "+(diff+1);
+}
+function nextStep(){for(var i=0;i<STEPS.length;i++){if(!(S.steps[STEPS[i].id]||{}).done)return STEPS[i]}return null}
+function nudges(){
+  var a=[],h=new Date().getHours(),d=today();
+  if(!S.logs.length)a.push(t("n_log"));
+  else if(h>=6&&h<=23){
+    var ph=h-1;
+    var has=S.logs.some(function(x){return x.site===S.site&&x.date===d&&+x.hour===ph});
+    if(!has&&ph>=6)a.push(t("n_log_miss").replace("%h",ph).replace("%s",siteName(S.site)))
+  }
+  if(!S.staff.length)a.push(t("n_team"));
+  if(!S.flows.length&&S.logs.length>5)a.push(t("n_flow"));
+  return a;
+}
+function stepBody(s,full){
+  var c=s[lg()],ns=S.steps[s.id]||{},qs=c[2]?c[2].split("|"):[];
+  return '<div class="step'+(ns.done?" done":"")+'"><input type="checkbox" data-done="'+s.id+'" aria-label="'+esc(t("mark_done"))+'"'+(ns.done?" checked":"")+'><div style="min-width:0;flex:1"><h3>'+esc(c[0])+"</h3>"+
+   (full?'<p class="small muted" style="margin-top:4px">'+esc(c[1])+"</p>":"")+
+   (qs.length?"<details"+(full?" open":"")+"><summary>"+esc(t("questions"))+" ("+qs.length+")</summary><ul class=\"q small\">"+qs.map(function(q){return"<li>"+esc(q)+"</li>"}).join("")+"</ul></details>":"")+
+   (full?'<div style="margin-top:8px"><label for="n-'+s.id+'">'+esc(t("notes"))+'</label><textarea id="n-'+s.id+'" data-note="'+s.id+'">'+esc(ns.note||"")+"</textarea></div>":"")+
+   '<div style="margin-top:8px"><button type="button" class="btn ghost sm" data-go="'+s.tab+'">'+esc(t("open_tab"))+": "+esc(L[lg()].tabs[s.tab])+"</button></div></div></div>";
+}
+function vGuide(){
+  var done=STEPS.filter(function(s){return(S.steps[s.id]||{}).done}).length,pct=Math.round(done/STEPS.length*100),n=nextStep();
+  var h='<h1>'+esc(lg()==="nl"?"Leer de zaak kennen":"Découvrir l'établissement")+'</h1><p class="muted">'+esc(dayInfo())+"</p>";
+  h+='<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:8px;margin-bottom:8px"><b>'+esc(t("progress"))+'</b><span class="muted" style="text-align:right">'+done+" / "+STEPS.length+" "+esc(t("steps_done"))+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  var nd=nudges();
+  if(nd.length)h+='<div class="stack" style="margin-top:12px">'+nd.map(function(x){return'<div class="nudge small">'+esc(x)+"</div>"}).join("")+"</div>";
+  h+='<h2>'+esc(t("now"))+"</h2>";
+  h+=n?'<div class="hero"><div class="tag">'+esc(t("next"))+" · "+esc(PH[lg()][n.ph])+"</div><div style=\"margin-top:8px\">"+stepBody(n,true)+"</div></div>":'<div class="hero"><p>'+esc(t("all_done"))+"</p></div>";
+  for(var p=0;p<4;p++){
+    var list=STEPS.filter(function(s){return s.ph===p&&(!n||s.id!==n.id)});
+    if(!list.length)continue;
+    h+="<h2>"+esc(PH[lg()][p])+'</h2><div class="card stack">'+list.map(function(s){return stepBody(s,false)}).join("")+"</div>";
+  }
+  return h;
+}
+
+/* ---------- uurlog ---------- */
+function vLog(){
+  var now=new Date(),hh=Math.min(23,Math.max(6,now.getHours()));
+  var hourOpts="";for(var i=6;i<=23;i++)hourOpts+='<option value="'+i+'"'+(i===hh?" selected":"")+">"+i+":00</option>";
+  var rows=S.logs.slice().sort(function(a,b){return(b.date+String(b.hour).padStart(2,"0")).localeCompare(a.date+String(a.hour).padStart(2,"0"))}).slice(0,12);
+  return '<h1>'+esc(t("log_t"))+'</h1><p class="muted">'+esc(t("log_s"))+"</p>"+
+  '<form id="f-log" class="card stack" style="margin-top:12px">'+
+  '<div class="row"><div><label for="l-site">'+esc(t("site"))+'</label><select id="l-site">'+opts({old:siteName("old"),new:siteName("new"),cellar:siteName("cellar")},S.site)+'</select></div>'+
+  '<div><label for="l-date">'+esc(t("date"))+'</label><input id="l-date" type="date" value="'+today()+'"></div>'+
+  '<div><label for="l-hour">'+esc(t("hour"))+'</label><select id="l-hour">'+hourOpts+"</select></div></div>"+
+  '<div><label>'+esc(t("state"))+'</label><div class="chips" data-group="state"><button type="button" class="chip" data-val="open" aria-pressed="true">'+esc(t("open"))+'</button><button type="button" class="chip c-bad" data-val="closed" aria-pressed="false">'+esc(t("closed"))+"</button></div></div>"+
+  '<div id="closed-box" hidden><label for="l-reason">'+esc(t("why_closed"))+'</label><select id="l-reason"><option value="staff">'+esc(t("r_staff"))+'</option><option value="product">'+esc(t("r_prod"))+'</option><option value="owner">'+esc(t("r_owner"))+'</option><option value="other">'+esc(t("r_other"))+"</option></select></div>"+
+  '<div class="row"><div><label for="l-staff">'+esc(t("staff"))+'</label><input id="l-staff" type="number" min="0" max="40" inputmode="numeric" value="2"></div>'+
+  '<div><label>'+esc(t("crowd"))+'</label><div class="chips" data-group="crowd">'+["calm","normal","full"].map(function(k){return'<button type="button" class="chip" data-val="'+k+'" aria-pressed="'+(k==="normal")+'">'+esc(L[lg()].crowd[k])+"</button>"}).join("")+"</div></div></div>"+
+  '<div><label for="l-out">'+esc(t("out"))+'</label><input id="l-out" type="text" placeholder="harcha, rghaif…"></div>'+
+  '<div><label for="l-note">'+esc(t("note"))+'</label><textarea id="l-note"></textarea></div>'+
+  '<button class="btn" type="submit">'+esc(t("save"))+"</button></form>"+
+  "<h2>"+esc(t("log_list"))+"</h2>"+(rows.length?'<div class="card">'+rows.map(function(r){
+    return'<div class="item"><div><b>'+esc(siteName(r.site))+" · "+esc(r.date.slice(5))+" "+r.hour+':00</b><div class="small muted">'+
+    (r.state==="closed"?'<span class="pill bad">'+esc(t("closed"))+"</span> ":'<span class="pill ok">'+esc(t("open"))+"</span> ")+r.staff+" · "+esc(L[lg()].crowd[r.crowd]||"")+(r.out?" · "+esc(r.out):"")+"</div></div>"+
+    '<button type="button" class="btn danger sm" data-del="logs:'+r.id+'">×</button></div>'}).join("")+"</div>":'<p class="muted">'+esc(t("none"))+"</p>");
+}
+
+/* ---------- team ---------- */
+function vTeam(){
+  var Ls=L[lg()];
+  var dayBtns=Ls.days.map(function(d,i){return'<button type="button" class="chip" data-val="'+i+'" aria-pressed="false">'+d+"</button>"}).join("");
+  var skillBtns=Object.keys(Ls.skills).map(function(k){return'<button type="button" class="chip" data-val="'+k+'" aria-pressed="false">'+esc(Ls.skills[k])+"</button>"}).join("");
+  var cov="";
+  if(S.staff.length){
+    cov='<h2>'+esc(t("cover"))+'</h2><div class="card scroll"><table><tr><th></th>'+Ls.days.map(function(d){return"<th>"+d+"</th>"}).join("")+"</tr>"+
+    ["old","new","cellar"].map(function(site){
+      return"<tr><th>"+esc(siteName(site))+"</th>"+Ls.days.map(function(d,i){
+        var n=S.staff.filter(function(p){return !p.left&&p.place===site&&p.days.indexOf(i)>-1}).length;
+        return"<td"+(n===0?' style="color:var(--danger)"':"")+">"+n+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>";
+  }
+  return '<h1>'+esc(t("team_t"))+'</h1><p class="muted">'+esc(t("team_s"))+"</p>"+
+  '<form id="f-team" class="card stack" style="margin-top:12px">'+
+  '<div class="row"><div><label for="t-name">'+esc(t("name"))+'</label><input id="t-name" type="text" required></div>'+
+  '<div><label for="t-place">'+esc(t("place"))+'</label><select id="t-place">'+opts({old:siteName("old"),new:siteName("new"),cellar:siteName("cellar")},"old")+"</select></div></div>"+
+  '<div class="row"><div><label for="t-role">'+esc(t("role"))+'</label><input id="t-role" type="text" placeholder="kassier, serveur, boulanger…"></div>'+
+  '<div><label for="t-since">'+esc(t("since"))+'</label><input id="t-since" type="number" inputmode="numeric" min="1960" max="2026"></div></div>'+
+  '<div><label>'+esc(t("days_w"))+'</label><div class="chips" data-group="days" data-multi="1">'+dayBtns+"</div></div>"+
+  '<div class="row"><div><label for="t-hours">'+esc(t("hours_w"))+'</label><input id="t-hours" type="number" inputmode="numeric" min="0" max="90"></div>'+
+  '<div><label for="t-pay">'+esc(t("pay"))+'</label><input id="t-pay" type="number" inputmode="numeric" min="0"></div></div>'+
+  '<div><label>'+esc(t("skills"))+'</label><div class="chips" data-group="skills" data-multi="1">'+skillBtns+"</div></div>"+
+  '<div><label>'+esc(t("left"))+'</label><div class="chips" data-group="left"><button type="button" class="chip c-bad" data-val="1" aria-pressed="false">'+esc(lg()==="nl"?"Ja, vertrokken":"Oui, parti")+"</button></div></div>"+
+  '<div><label for="t-note">'+esc(t("note"))+'</label><textarea id="t-note"></textarea></div>'+
+  '<button class="btn" type="submit">'+esc(t("save"))+"</button></form>"+cov+
+  "<h2>"+esc(t("team_t"))+" ("+S.staff.length+")</h2>"+(S.staff.length?'<div class="card">'+S.staff.map(function(p){
+    return'<div class="item"><div><b>'+esc(p.name)+"</b> "+(p.left?'<span class="pill bad">'+esc(lg()==="nl"?"vertrokken":"parti")+"</span>":"")+'<div class="small muted">'+esc(siteName(p.place))+" · "+esc(p.role||"")+" · "+p.days.map(function(i){return Ls.days[i]}).join(" ")+(p.hours?" · "+p.hours+"u":"")+(p.skills.length?" · "+p.skills.map(function(k){return Ls.skills[k]}).join(", "):"")+"</div></div>"+
+    '<button type="button" class="btn danger sm" data-del="staff:'+p.id+'">×</button></div>'}).join("")+"</div>":'<p class="muted">'+esc(t("none"))+"</p>");
+}
+
+/* ---------- kelder ---------- */
+function vFlow(){
+  var rows=S.flows.slice().reverse().slice(0,15),nw=new Date(),tm=String(nw.getHours()).padStart(2,"0")+":"+String(nw.getMinutes()).padStart(2,"0");
+  return '<h1>'+esc(t("flow_t"))+'</h1><p class="muted">'+esc(t("flow_s"))+"</p>"+
+  '<form id="f-flow" class="card stack" style="margin-top:12px">'+
+  '<div class="row"><div><label for="f-date">'+esc(t("date"))+'</label><input id="f-date" type="date" value="'+today()+'"></div>'+
+  '<div><label for="f-dest">'+esc(t("dest"))+'</label><select id="f-dest">'+opts({old:siteName("old"),new:siteName("new")},"old")+"</select></div></div>"+
+  '<div><label for="f-prod">'+esc(t("product"))+'</label><input id="f-prod" type="text" required placeholder="msemen, harcha, baghrir…"></div>'+
+  '<div class="row"><div><label for="f-qty">'+esc(t("qty"))+'</label><input id="f-qty" type="text" placeholder="40 stuks / 6 kg"></div>'+
+  '<div><label for="f-who">'+esc(t("who"))+'</label><input id="f-who" type="text"></div></div>'+
+  '<div class="row"><div><label for="f-dep">'+esc(t("dep"))+'</label><input id="f-dep" type="time" value="'+tm+'"></div>'+
+  '<div><label for="f-arr">'+esc(t("arr"))+'</label><input id="f-arr" type="time"></div></div>'+
+  '<div><label>'+esc(t("late"))+'</label><div class="chips" data-group="late"><button type="button" class="chip c-bad" data-val="1" aria-pressed="false">'+esc(lg()==="nl"?"Ja, probleem":"Oui, problème")+"</button></div></div>"+
+  '<div><label for="f-note">'+esc(t("note"))+'</label><textarea id="f-note"></textarea></div>'+
+  '<button class="btn" type="submit">'+esc(t("save"))+"</button></form>"+
+  "<h2>"+esc(t("log_list"))+"</h2>"+(rows.length?'<div class="card">'+rows.map(function(r){
+    return'<div class="item"><div><b>'+esc(r.product)+" → "+esc(siteName(r.dest))+'</b><div class="small muted">'+esc(r.date.slice(5))+" "+esc(r.dep||"")+(r.arr?"–"+esc(r.arr):"")+(r.qty?" · "+esc(r.qty):"")+(r.who?" · "+esc(r.who):"")+" "+(r.late?'<span class="pill bad">!</span>':"")+"</div></div>"+
+    '<button type="button" class="btn danger sm" data-del="flows:'+r.id+'">×</button></div>'}).join("")+"</div>":'<p class="muted">'+esc(t("none"))+"</p>");
+}
+
+/* ---------- problemen ---------- */
+function vIssues(){
+  var order={high:0,mid:1,low:2},rows=S.issues.slice().sort(function(a,b){return order[a.impact]-order[b.impact]});
+  return '<h1>'+esc(t("iss_t"))+'</h1><p class="muted">'+esc(t("iss_s"))+"</p>"+
+  '<form id="f-iss" class="card stack" style="margin-top:12px">'+
+  '<div><label for="i-text">'+esc(t("issue"))+'</label><textarea id="i-text" required></textarea></div>'+
+  '<div class="row"><div><label for="i-place">'+esc(t("place"))+'</label><select id="i-place">'+opts({old:siteName("old"),new:siteName("new"),cellar:siteName("cellar")},S.site)+"</select></div>"+
+  '<div><label>'+esc(t("impact"))+'</label><div class="chips" data-group="impact">'+["low","mid","high"].map(function(k){return'<button type="button" class="chip'+(k==="high"?" c-bad":"")+'" data-val="'+k+'" aria-pressed="'+(k==="mid")+'">'+esc(L[lg()].impact[k])+"</button>"}).join("")+"</div></div></div>"+
+  '<button class="btn" type="submit">'+esc(t("save"))+"</button></form>"+
+  "<h2>"+esc(t("iss_t"))+" ("+rows.length+")</h2>"+(rows.length?'<div class="card">'+rows.map(function(r){
+    return'<div class="item"><div><span class="pill '+(r.impact==="high"?"bad":r.impact==="mid"?"mid":"")+'">'+esc(L[lg()].impact[r.impact])+"</span> <b>"+esc(siteName(r.place))+"</b>"+'<div class="small" style="margin-top:4px">'+esc(r.text)+'</div><div class="small muted">'+esc(r.date)+"</div></div>"+
+    '<button type="button" class="btn danger sm" data-del="issues:'+r.id+'">×</button></div>'}).join("")+"</div>":'<p class="muted">'+esc(t("none"))+"</p>");
+}
+
+ICON=(function(o){var n={},k;["guide","menu","log","team","flow","buy","cash","talk","issues","data"].forEach(function(x){n[x]=o[x]||o.data});return n})(ICON);
+function placeMap(){return{"":t("x_pu"),k:t("x_pk"),n:t("x_pn"),o:t("x_po"),b:t("x_pb")}}
+function head(a,b){return"<h1>"+esc(t(a))+'</h1><p class="muted">'+esc(t(b))+"</p>"}
+function sub(){return'<button class="btn" type="submit">'+esc(t("save"))+"</button>"}
+function fld(id,k,type,ph){return'<div><label for="'+id+'">'+esc(t(k))+'</label><input id="'+id+'" type="'+(type||"text")+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+"></div>"}
+function sites(){return opts({old:siteName("old"),new:siteName("new"),cellar:siteName("cellar")},S.site)}
+function chips(g,list,on){return'<div class="chips" data-group="'+g+'">'+list.map(function(p,i){return'<button type="button" class="chip" data-val="'+p[0]+'" aria-pressed="'+(i===(on||0))+'">'+esc(p[1])+"</button>"}).join("")+"</div>"}
+function emptyP(){return'<p class="muted">'+esc(t("none"))+"</p>"}
+function vMenu(){
+  var cats=[],by={},done=S.menu.filter(function(p){return p.place}).length,pc=Math.round(100*done/Math.max(1,S.menu.length));
+  S.menu.forEach(function(p){if(!by[p.cat]){by[p.cat]=[];cats.push(p.cat)}by[p.cat].push(p)});
+  var h=head("x_menu_t","x_menu_s")+'<div class="card"><b>'+done+" / "+S.menu.length+"</b> "+esc(t("x_filled"))+'<div class="bar" style="margin-top:8px"><i style="width:'+pc+'%"></i></div></div>';
+  cats.forEach(function(c){
+    var n=by[c].filter(function(p){return p.place}).length;
+    h+='<details class="card" style="margin-top:10px"><summary>'+esc(c)+" ("+n+"/"+by[c].length+")</summary>"+by[c].map(function(p){
+      var m=p.cost!==""&&p.cost!=null?p.price-p.cost:null;
+      return'<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(p.name)+"</b><span>"+p.price+" DH"+(m!=null?' <span class="pill '+(m<p.price/2?"mid":"ok")+'">'+esc(t("x_margin"))+" "+m+"</span>":"")+"</span></div>"+
+      '<div class="row" style="margin-top:6px"><select data-mp="'+p.id+':place" aria-label="'+esc(t("x_pu"))+'">'+opts(placeMap(),p.place)+'</select><input type="number" inputmode="decimal" placeholder="'+esc(t("x_cost"))+'" value="'+esc(p.cost)+'" data-mp="'+p.id+':cost"><input type="text" placeholder="'+esc(t("x_recipe"))+'" value="'+esc(p.recipe)+'" data-mp="'+p.id+':recipe"></div></div>'}).join("")+"</details>"});
+  return h+'<h2>'+esc(t("x_addp"))+'</h2><form id="f-menu" class="card stack"><div class="row"><div><label for="m-cat">'+esc(t("x_cat"))+'</label><input id="m-cat" list="m-cats" required><datalist id="m-cats">'+cats.map(function(c){return'<option value="'+esc(c)+'">'}).join("")+"</datalist></div>"+fld("m-name","x_pname")+fld("m-price","x_price","number")+"</div>"+sub()+"</form>";
+}
+function vBuy(){
+  var rows=S.buys.slice().reverse();
+  return head("x_buy_t","x_buy_s")+'<form id="f-buy" class="card stack" style="margin-top:12px">'+fld("b-sup","x_sup")+fld("b-what","x_what")+'<div class="row">'+fld("b-freq","x_freq")+fld("b-price","x_uprice")+"</div>"+
+  "<div><label>"+esc(t("x_cashp"))+" / "+esc(t("x_credit"))+"</label>"+chips("xp",[["cash",t("x_cashp")],["credit",t("x_credit")]])+'</div><div class="row">'+fld("b-who","x_orders")+'<div><label for="b-for">'+esc(t("x_for"))+'</label><select id="b-for">'+sites()+"</select></div></div>"+
+  '<div><label for="b-note">'+esc(t("note"))+'</label><textarea id="b-note"></textarea></div>'+sub()+"</form><h2>"+esc(t("x_buy_t"))+" ("+rows.length+")</h2>"+
+  (rows.length?'<div class="card">'+rows.map(function(r){return'<div class="item"><div><b>'+esc(r.supplier)+"</b> · "+esc(r.what)+'<div class="small muted">'+esc(r.freq)+" · "+esc(r.price)+" · "+esc(r.pay==="credit"?t("x_credit"):t("x_cashp"))+(r.who?" · "+esc(r.who):"")+" · "+esc(siteName(r.for))+'</div></div><button type="button" class="btn danger sm" data-del="buys:'+r.id+'">×</button></div>'}).join("")+"</div>":emptyP());
+}
+function vCash(){
+  var rows=S.cash.slice().reverse(),tot={rev:0,fix:0,exp:0},nm={rev:t("x_rev"),fix:t("x_fix"),exp:t("x_exp")};
+  S.cash.forEach(function(r){tot[r.type]=(tot[r.type]||0)+(+r.amount||0)});
+  return head("x_cash_t","x_cash_s")+'<form id="f-cash" class="card stack" style="margin-top:12px"><div class="row">'+fld("c-date","date","date")+'<div><label for="c-site">'+esc(t("site"))+'</label><select id="c-site">'+sites()+"</select></div></div>"+
+  "<div><label>"+esc(t("x_kind"))+"</label>"+chips("xk",[["rev",nm.rev],["fix",nm.fix],["exp",nm.exp]])+"</div>"+'<div class="row">'+fld("c-amt","x_amount","number")+fld("c-who","x_by")+"</div>"+
+  '<div><label for="c-note">'+esc(t("note"))+'</label><textarea id="c-note"></textarea></div>'+sub()+"</form>"+
+  "<h2>"+esc(t("x_tot"))+'</h2><div class="card row">'+["rev","fix","exp"].map(function(k){return'<div><div class="muted small">'+esc(nm[k])+'</div><div style="font-size:20px;font-weight:800">'+tot[k].toLocaleString("fr-MA")+" DH</div></div>"}).join("")+"</div>"+
+  "<h2>"+esc(t("x_cash_t"))+" ("+rows.length+")</h2>"+(rows.length?'<div class="card">'+rows.map(function(r){return'<div class="item"><div><b>'+esc(nm[r.type])+" · "+esc(r.amount)+' DH</b><div class="small muted">'+esc(r.date)+" · "+esc(siteName(r.site))+(r.who?" · "+esc(r.who):"")+(r.note?" · "+esc(r.note):"")+'</div></div><button type="button" class="btn danger sm" data-del="cash:'+r.id+'">×</button></div>'}).join("")+"</div>":emptyP());
+}
+function vTalk(){
+  var r=S.trole||"owner",q=QS[lg()].base.concat(QS[lg()][r]),rows=S.talks.slice().reverse();
+  return head("x_talk_t","x_talk_s")+'<form id="f-talk" class="card stack" style="margin-top:12px"><div class="row"><div><label for="x-trole">'+esc(t("x_who"))+'</label><select id="x-trole">'+opts(RL[lg()],r)+"</select></div>"+fld("k-name","x_pname")+"</div>"+
+  q.map(function(x,i){return'<div><label for="k-q'+i+'">'+esc(x)+'</label><textarea id="k-q'+i+'" data-q="'+esc(x)+'"></textarea></div>'}).join("")+sub()+"</form>"+
+  "<h2>"+esc(t("x_talk_t"))+" ("+rows.length+")</h2>"+(rows.length?'<div class="card">'+rows.map(function(x){return'<div class="item"><details style="border:0;margin:0;padding:0"><summary>'+esc(RL[lg()][x.role]||x.role)+" · "+esc(x.name)+" · "+esc(x.date)+'</summary><pre>'+esc(x.text)+'</pre></details><button type="button" class="btn danger sm" data-del="talks:'+x.id+'">×</button></div>'}).join("")+"</div>":emptyP());
+}
+function onSub(id,fn){var f=$(id);if(f)f.addEventListener("submit",function(e){e.preventDefault();fn(f);save();toast(t("saved"));render()})}
+/* ---------- inzicht en export ---------- */
+var COLS={
+logs:["date","hour","site","state","reason","staff","crowd","out","note"],
+staff:["name","place","role","since","days","hours","pay","skills","left","note"],
+flows:["date","dest","product","qty","dep","arr","who","late","note"],
+issues:["date","place","impact","text"],
+menu:["cat","name","price","place","cost","recipe"],
+buys:["supplier","what","freq","price","pay","who","for","note"],
+cash:["date","site","type","amount","who","note"],
+talks:["date","name","role","text"]};
+function csv(k){
+  var cols=COLS[k];
+  function cell(v){if(Array.isArray(v))v=v.join("+");v=v==null?"":String(v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  return [cols.join(",")].concat(S[k].map(function(r){return cols.map(function(c){return cell(r[c])}).join(",")})).join("\n");
+}
+function vData(){
+  var closed=S.logs.filter(function(x){return x.state==="closed"}),hours={};
+  S.logs.forEach(function(x){if(x.state==="open"){(hours[x.hour]=hours[x.hour]||[]).push(+x.staff||0)}});
+  var hk=Object.keys(hours).map(Number).sort(function(a,b){return a-b});
+  var h='<h1>'+esc(t("data_t"))+"</h1>";
+  h+='<div class="card stack" style="margin-top:12px"><div><label for="d-loss">'+esc(t("assume"))+'</label><input id="d-loss" type="number" inputmode="numeric" min="0" value="'+S.loss+'"></div>'+
+  '<div class="row"><div><div class="muted small">'+esc(t("closed_h"))+'</div><div style="font-size:26px;font-weight:800">'+closed.length+'</div></div><div><div class="muted small">'+esc(t("lost"))+'</div><div style="font-size:26px;font-weight:800;color:var(--warn)">'+(closed.length*S.loss).toLocaleString("fr-MA")+" DH</div></div></div></div>";
+  if(hk.length){
+    h+="<h2>"+esc(t("hourly"))+'</h2><div class="card scroll"><table><tr><th>'+esc(t("hour"))+"</th><th>"+esc(t("avg_staff"))+"</th><th>n</th></tr>"+hk.map(function(k){var a=hours[k],s=a.reduce(function(x,y){return x+y},0)/a.length;return"<tr><td>"+k+":00</td><td>"+s.toFixed(1)+"</td><td>"+a.length+"</td></tr>"}).join("")+"</table></div>";
+  }
+  h+="<h2>CSV</h2><div class=\"card stack\">";
+  Object.keys(COLS).forEach(function(k){
+    var name=({logs:t("log_t"),staff:t("team_t"),flows:t("flow_t"),issues:t("iss_t"),menu:t("x_menu_t"),buys:t("x_buy_t"),cash:t("x_cash_t"),talks:t("x_talk_t")})[k];
+    h+='<div class="item" style="padding:6px 0"><div><b>'+esc(name)+'</b><div class="small muted">'+S[k].length+" "+esc(t("rows"))+'</div></div><div class="row" style="flex:none;flex-wrap:nowrap"><button type="button" class="btn ghost sm" data-copy="'+k+'">'+esc(t("csv_copy"))+'</button><button type="button" class="btn ghost sm" data-dl="'+k+'">'+esc(t("csv_dl"))+"</button></div></div>";
+  });
+  h+='<p class="small muted">'+esc(t("dl_note"))+"</p></div>";
+  h+="<h2>"+esc(t("backup"))+'</h2><div class="card stack"><button type="button" class="btn ghost" data-copy="backup">'+esc(t("csv_copy"))+"</button>"+
+  '<div><label for="d-restore">'+esc(t("restore"))+'</label><textarea id="d-restore" placeholder="'+esc(t("paste_here"))+'"></textarea></div><button type="button" class="btn ghost" id="b-restore">'+esc(t("restore_btn"))+"</button></div>"+
+  '<div style="margin-top:20px"><button type="button" class="btn danger" id="b-reset">'+esc(t("reset"))+"</button></div>";
+  return h;
+}
+
+/* ---------- acties ---------- */
+function groupVal(form,g){
+  var el=form.querySelector('[data-group="'+g+'"]');if(!el)return null;
+  var on=[].slice.call(el.querySelectorAll('[aria-pressed="true"]')).map(function(b){return b.dataset.val});
+  return el.dataset.multi?on:(on[0]||"");
+}
+function copyText(txt){
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(t("copied"))}catch(e){toast("—")}document.body.removeChild(ta)}
+  try{navigator.clipboard.writeText(txt).then(function(){toast(t("copied"))},fallback)}catch(e){fallback()}
+}
+function download(name,txt){
+  try{var b=new Blob(["﻿"+txt],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a)}catch(e){copyText(txt)}
+}
+var resetArmed=false;
+function bind(){
+  var v=$("#view");
+  [].forEach.call(v.querySelectorAll(".chips"),function(g){
+    g.addEventListener("click",function(e){
+      var b=e.target.closest(".chip");if(!b)return;
+      var multi=g.dataset.multi,on=b.getAttribute("aria-pressed")==="true";
+      if(multi||g.dataset.group==="left"||g.dataset.group==="late"){b.setAttribute("aria-pressed",!on)}
+      else{[].forEach.call(g.querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true")}
+      if(g.dataset.group==="state"){$("#closed-box").hidden=groupVal(v,"state")!=="closed"}
+    });
+  });
+  [].forEach.call(v.querySelectorAll("[data-go]"),function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+  [].forEach.call(v.querySelectorAll("[data-done]"),function(c){c.addEventListener("change",function(){var s=S.steps[c.dataset.done]=S.steps[c.dataset.done]||{};s.done=c.checked;save();render()})});
+  [].forEach.call(v.querySelectorAll("[data-note]"),function(c){c.addEventListener("change",function(){var s=S.steps[c.dataset.note]=S.steps[c.dataset.note]||{};s.note=c.value;save()})});
+  [].forEach.call(v.querySelectorAll("[data-del]"),function(b){b.addEventListener("click",function(){var p=b.dataset.del.split(":");S[p[0]]=S[p[0]].filter(function(x){return x.id!==p[1]});save();render()})});
+  [].forEach.call(v.querySelectorAll("[data-copy]"),function(b){b.addEventListener("click",function(){copyText(b.dataset.copy==="backup"?JSON.stringify(S):csv(b.dataset.copy))})});
+  [].forEach.call(v.querySelectorAll("[data-dl]"),function(b){b.addEventListener("click",function(){download("bafares-"+b.dataset.dl+"-"+today()+".csv",csv(b.dataset.dl))})});
+
+  if($("#f-log")){var f_f_log=$("#f-log");(function(f){
+    f.addEventListener("submit",function(e){e.preventDefault();
+      var site=$("#l-site").value;S.site=site;
+      S.logs.push({id:uid(),site:site,date:$("#l-date").value,hour:+$("#l-hour").value,state:groupVal(f,"state"),reason:groupVal(f,"state")==="closed"?$("#l-reason").value:"",staff:+$("#l-staff").value||0,crowd:groupVal(f,"crowd"),out:$("#l-out").value,note:$("#l-note").value});
+      save();toast(t("saved"));
+      var h=+$("#l-hour").value;render();
+      var nh=Math.min(23,h+1);var sel=$("#l-hour");if(sel)sel.value=nh;
+    });
+  })(f_f_log);}
+  if($("#f-team")){var f_f_team=$("#f-team");(function(f){
+    f.addEventListener("submit",function(e){e.preventDefault();
+      S.staff.push({id:uid(),name:$("#t-name").value,place:$("#t-place").value,role:$("#t-role").value,since:$("#t-since").value,days:groupVal(f,"days").map(Number),hours:$("#t-hours").value,pay:$("#t-pay").value,skills:groupVal(f,"skills"),left:groupVal(f,"left").length?1:"",note:$("#t-note").value});
+      save();toast(t("saved"));render();
+    });
+})(f_f_team);}
+  if($("#f-flow")){var f_f_flow=$("#f-flow");(function(f){
+    f.addEventListener("submit",function(e){e.preventDefault();
+      S.flows.push({id:uid(),date:$("#f-date").value,dest:$("#f-dest").value,product:$("#f-prod").value,qty:$("#f-qty").value,dep:$("#f-dep").value,arr:$("#f-arr").value,who:$("#f-who").value,late:groupVal(f,"late").length?1:"",note:$("#f-note").value});
+      save();toast(t("saved"));render();
+    });
+})(f_f_flow);}
+  if($("#f-iss")){var f_f_iss=$("#f-iss");(function(f){
+    f.addEventListener("submit",function(e){e.preventDefault();
+      S.issues.push({id:uid(),date:today(),place:$("#i-place").value,impact:groupVal(f,"impact"),text:$("#i-text").value});
+      save();toast(t("saved"));render();
+    });
+})(f_f_iss);}
+  var l;
+  [].forEach.call(v.querySelectorAll("[data-mp]"),function(el){el.addEventListener("change",function(){var p=el.dataset.mp.split(":"),it=S.menu.filter(function(x){return x.id===p[0]})[0];if(it){it[p[1]]=el.value;save()}})});
+  onSub("#f-menu",function(){S.menu.push({id:uid(),cat:$("#m-cat").value,name:$("#m-name").value,price:+$("#m-price").value||0,place:"",cost:"",recipe:""})});
+  onSub("#f-buy",function(f){S.buys.push({id:uid(),supplier:$("#b-sup").value,what:$("#b-what").value,freq:$("#b-freq").value,price:$("#b-price").value,pay:groupVal(f,"xp"),who:$("#b-who").value,for:$("#b-for").value,note:$("#b-note").value})});
+  onSub("#f-cash",function(f){S.cash.push({id:uid(),date:$("#c-date").value||today(),site:$("#c-site").value,type:groupVal(f,"xk"),amount:+$("#c-amt").value||0,who:$("#c-who").value,note:$("#c-note").value})});
+  onSub("#f-talk",function(f){var tx=[].slice.call(f.querySelectorAll("[data-q]")).filter(function(a){return a.value.trim()}).map(function(a){return a.dataset.q+"\n→ "+a.value.trim()}).join("\n\n");S.talks.push({id:uid(),date:today(),name:$("#k-name").value,role:S.trole||"owner",text:tx})});
+  if((l=$("#x-trole"))){l.addEventListener("change",function(){S.trole=l.value;save();render()})}
+  if((l=$("#d-loss"))){l.addEventListener("change",function(){S.loss=Math.max(0,+l.value||0);save();render()})}
+  if((l=$("#b-restore"))){l.addEventListener("click",function(){try{var d=JSON.parse($("#d-restore").value);S=Object.assign(blank(),d);save();toast(t("saved"));render()}catch(e){toast("JSON ?")}})}
+  if((l=$("#b-reset"))){l.addEventListener("click",function(){
+    if(!resetArmed){resetArmed=true;l.textContent=t("reset_sure");setTimeout(function(){resetArmed=false},4000);return}
+    var lang=S.lang;S=blank();S.lang=lang;save();resetArmed=false;render();
+  })}
+}
+$("#tabs").addEventListener("click",function(e){var b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
+$("#lang-nl").addEventListener("click",function(){S.lang="nl";save();render()});
+$("#lang-fr").addEventListener("click",function(){S.lang="fr";save();render()});
+var hsh=(location.hash||"").slice(1);if(ICON[hsh])tab=hsh;
+window.addEventListener("hashchange",function(){var k=(location.hash||"").slice(1);if(ICON[k]&&k!==tab){tab=k;render()}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){})}
+render();
+})();
+</script>
+
+</body>
+</html>
