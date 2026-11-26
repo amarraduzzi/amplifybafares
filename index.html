@@ -104,13 +104,13 @@ nav.tabs{overflow-x:auto}nav.tabs button{flex:0 0 auto;min-width:66px}
 "use strict";
 /* ---------- tekst ---------- */
 var L={
-nl:{tabs:{guide:"Parcours",log:"Uurlog",team:"Team",flow:"Kelder",issues:"Problemen",data:"Export"},
+nl:{tabs:{guide:"Stap voor stap",log:"Uurlog",team:"Team",flow:"Kelder",issues:"Problemen",data:"Export"},
  sites:{old:"Ba Fares oud pand",new:"Ba Fares nieuw pand",cellar:"Kelder (nieuw pand)"},
  days:["Ma","Di","Wo","Do","Vr","Za","Zo"],
  crowd:{calm:"Rustig",normal:"Normaal",full:"Vol"},
  impact:{low:"Laag",mid:"Midden",high:"Hoog"},
  skills:{cash:"Kassa",serve:"Bediening",cook:"Koken",pastry:"Pâtisserie",carry:"Transport",open:"Kan openen"}},
-fr:{tabs:{guide:"Parcours",log:"Heures",team:"Équipe",flow:"Sous-sol",issues:"Problèmes",data:"Export"},
+fr:{tabs:{guide:"Pas à pas",log:"Heures",team:"Équipe",flow:"Sous-sol",issues:"Problèmes",data:"Export"},
  sites:{old:"Ba Fares ancien local",new:"Ba Fares nouveau local",cellar:"Sous-sol (nouveau local)"},
  days:["Lu","Ma","Me","Je","Ve","Sa","Di"],
  crowd:{calm:"Calme",normal:"Normal",full:"Plein"},
@@ -152,51 +152,51 @@ fr:{start:"Recommencer",days_to:"jours avant le début, lundi 30 novembre",start
 
 /* ---------- parcours ---------- */
 var STEPS=[
-{id:"s0a",ph:0,tab:"data",
- nl:["Menu omzetten naar productlijst","Zonder productlijst weet je niet wat je observeert. Per product: categorie, prijs, waar gemaakt (kelder of ter plaatse), wanneer verkocht. Open bafares.pages.dev en tik of plak het over. Gebruik daarna de Amplify-menu-import."],
- fr:["Transformer le menu en liste de produits","Sans liste de produits, impossible de savoir quoi observer. Par produit : catégorie, prix, lieu de fabrication (sous-sol ou sur place), moment de vente. Ouvrez bafares.pages.dev puis recopiez. Utilisez ensuite l'import de menu Amplify."]},
-{id:"s0b",ph:0,tab:"team",
- nl:["Eerste gesprek met Ba Fares","Het gesprek bepaalt waar je zoekt. Laat hem vertellen en schrijf zijn eigen woorden op.","Wie werkt waar, en wie is de afgelopen jaren vertrokken?|Wanneer sluit welk pand precies, en wat denkt hij dat de reden is?|Wat maakt de kelder, voor wie, en wie beslist hoeveel?|Wat gaat er elke week mis, en wat gebeurt er dan?|Wie telt de kas en wie bestelt bij de leveranciers?|Welke producten zijn het belangrijkst voor hem en voor de klant?"],
- fr:["Premier entretien avec Ba Fares","L'entretien dirige votre recherche. Laissez-le parler et notez ses propres mots.","Qui travaille où, et qui est parti ces dernières années ?|Quand exactement chaque local ferme-t-il, et quelle en est la raison selon lui ?|Que produit le sous-sol, pour qui, et qui décide des quantités ?|Qu'est-ce qui va mal chaque semaine, et que se passe-t-il alors ?|Qui compte la caisse et qui commande chez les fournisseurs ?|Quels produits comptent le plus pour lui et pour les clients ?"]},
-{id:"s0m",ph:0,tab:"menu",
- nl:["Menu nalopen en productieplek invullen","Het menu staat al in de app. Loop het met de eigenaar door: waar wordt elk product gemaakt (kelder, ter plaatse of ingekocht), wat kost het en wat is het recept.","Welke producten maakt de kelder?|Welke producten zijn er alleen op bepaalde dagen?|Welke producten verkopen het best?"],
- fr:["Relire le menu et indiquer le lieu de production","Le menu est déjà dans l'app. Parcourez-le avec le patron : où chaque produit est fait (sous-sol, sur place ou acheté), son coût et sa recette.","Quels produits fait le sous-sol ?|Quels produits n'existent que certains jours ?|Quels produits se vendent le mieux ?"]},
-{id:"s1a",ph:1,tab:"log",
- nl:["Dag 1 tot 3: loop mee in het oude pand","Observeer van openen tot sluiten. Log elk uur. Zorg dat er minstens één vrijdag en één weekenddag tussen zit."],
- fr:["Jours 1 à 3 : suivre l'ancien local","Observez de l'ouverture à la fermeture. Relevez chaque heure. Incluez au moins un vendredi et un jour de week-end."]},
-{id:"s1b",ph:1,tab:"log",
- nl:["Dag 4 tot 6: loop mee in het nieuwe pand","Zelfde methode, zelfde uren. Zo kun je de twee panden naast elkaar leggen."],
- fr:["Jours 4 à 6 : suivre le nouveau local","Même méthode, mêmes heures. Vous pourrez comparer les deux locaux."]},
-{id:"s1c",ph:1,tab:"log",
- nl:["Leg het exacte sluitmoment vast","Het dichtgaan van een pand is je kernprobleem. Noteer per keer het uur, de reden (personeel, product of besluit) en wie het besliste."],
- fr:["Noter le moment exact de fermeture","La fermeture est le problème central. Notez l'heure, la raison (personnel, produit ou décision) et qui a décidé."]},
-{id:"s1d",ph:1,tab:"flow",
- nl:["Volg de kelder een volledige productiedag","Sta er bij voordat het werk begint. Noteer wie wat maakt, hoe laat, hoeveel, en hoe het naar de twee panden gaat."],
- fr:["Suivre le sous-sol une journée complète de production","Soyez là avant le début du travail. Notez qui fait quoi, à quelle heure, en quelle quantité et comment cela part vers les deux locaux."]},
-{id:"s2a",ph:2,tab:"team",
- nl:["Medewerkerskaart voor iedereen","Naam, plek, rol, dagen, uren, loon, vaardigheden en sinds wanneer. Vraag per persoon of hij of zij ook in het andere pand kan werken."],
- fr:["Une fiche pour chaque employé","Nom, lieu, rôle, jours, heures, salaire, compétences, ancienneté. Demandez à chacun s'il peut aussi travailler dans l'autre local."]},
-{id:"s2b",ph:2,tab:"talk",
- nl:["Gesprek met de oudste koks en de kelderploeg","Zij kennen de recepten. Neem ze nu op, voordat die kennis weg is.","Wat zet je op de lijst voor morgen en op basis waarvan?|Wat doe je als je te laat bent met een product?|Welke recepten staan alleen in jouw hoofd?|Wat gooi je weg, en hoeveel?|Wie draagt het naar de panden, en hoe laat?"],
- fr:["Entretien avec les plus anciens cuisiniers et l'équipe du sous-sol","Ils connaissent les recettes. Notez-les maintenant, avant que ce savoir ne disparaisse.","Que prévoyez-vous pour demain et sur quelle base ?|Que faites-vous quand un produit est en retard ?|Quelles recettes ne sont que dans votre tête ?|Que jetez-vous, et combien ?|Qui porte vers les locaux, et à quelle heure ?"]},
-{id:"s2c",ph:2,tab:"talk",
- nl:["Gesprek met een ober en een kassier","Zij zien wat de eigenaar niet ziet. Vraag steeds: wat gaat er elke week mis en wat gebeurt er dan?","Wat is er vaak op voor de klant komt?|Wat vragen klanten waar we geen antwoord op hebben?|Hoe wordt de dag geteld en afgesloten?|Wanneer ben je alleen en wat gebeurt er dan?"],
- fr:["Entretien avec un serveur et un caissier","Ils voient ce que le patron ne voit pas. Demandez toujours : qu'est-ce qui va mal chaque semaine et que se passe-t-il alors ?","Qu'est-ce qui manque souvent avant l'arrivée du client ?|Que demandent les clients sans réponse possible ?|Comment la journée est-elle comptée et clôturée ?|Quand êtes-vous seul(e) et que se passe-t-il alors ?"]},
-{id:"s2d",ph:2,tab:"buy",
- nl:["Inkoop en leveranciers in kaart","Wat, bij wie, hoe vaak, prijs, contant of op krediet, wie bestelt. Noteer afwijkingen als probleem."],
- fr:["Cartographier achats et fournisseurs","Quoi, chez qui, à quelle fréquence, prix, comptant ou à crédit, qui commande. Notez les écarts comme problèmes."]},
-{id:"s2e",ph:2,tab:"cash",
- nl:["Geld in kaart: dagomzet en vaste kosten","Noteer hoe de dag wordt geteld en wie de kas beheert. Voeg huur, lonen en leveranciers toe als vaste kosten.","Wie telt de kas en hoe laat?|Zijn er verschillen en hoe vaak?|Wat zijn de grootste vaste kosten?"],
- fr:["Cartographier l'argent : recettes et charges fixes","Notez comment la journée est comptée et qui gère la caisse. Ajoutez loyer, salaires et fournisseurs comme charges fixes.","Qui compte la caisse et à quelle heure ?|Y a-t-il des écarts et à quelle fréquence ?|Quelles sont les plus grosses charges fixes ?"]},
-{id:"s3a",ph:3,tab:"data",
- nl:["Bereken de gemiste omzet per gesloten uur","Pas de aanname van 500 DH per uur aan op de echte uurpatronen. Het getal komt op het tabblad Export."],
- fr:["Calculer le chiffre perdu par heure fermée","Ajustez l'hypothèse de 500 DH par heure avec les vrais profils horaires. Le chiffre apparaît dans l'onglet Export."]},
-{id:"s3b",ph:3,tab:"issues",
- nl:["Sorteer de probleemlijst op impact","Zoek de oorzaak achter de oorzaak. Sluiting door personeelsgebrek kan een productie-, loon- of wervingsprobleem zijn."],
- fr:["Trier la liste des problèmes par impact","Cherchez la cause de la cause. Une fermeture pour manque de personnel peut être un problème de production, de salaire ou de recrutement."]},
-{id:"s3c",ph:3,tab:"data",
- nl:["Maak het weekrapport en bespreek het met Ba Fares","Exporteer de CSV-bestanden. Leg per proces uit wat je zag en wat je voorstelt. Daarna richt je het Amplify-systeem in."],
- fr:["Rédiger le rapport de la semaine et le présenter à Ba Fares","Exportez les CSV. Pour chaque processus, expliquez ce que vous avez vu et ce que vous proposez. Ensuite, configurez le système Amplify."]}
+{id:"a1",ph:0,amp:"",
+ nl:["Amplify openen en Ba Fares aanmaken","Alles wat je invult, komt in Amplify. Deze app zegt alleen wat je nu doet.",["Open Amplify op je telefoon of computer en log in.","Bestaat Ba Fares al? Kies het. Nee? Maak een nieuw restaurant aan: naam Ba Fares, Rabat.","Plak hieronder het adres van Amplify en tik Bewaar. Dan werkt de knop Open Amplify overal in deze gids."],"url"],
+ fr:["Ouvrir Amplify et créer Ba Fares","Tout ce que vous saisissez va dans Amplify. Cette app vous dit seulement quoi faire maintenant.",["Ouvrez Amplify sur le téléphone ou l'ordinateur et connectez-vous.","Ba Fares existe déjà ? Choisissez-le. Sinon, créez un restaurant : nom Ba Fares, Rabat.","Collez ci-dessous l'adresse d'Amplify et touchez Enregistrer. Le bouton Ouvrir Amplify marchera alors partout."],"url"]},
+{id:"a2",ph:0,amp:"Menu",
+ nl:["Het menu in Amplify zetten","Het menu van Ba Fares staat al in deze app. Eén keer kopiëren en importeren, niet overtypen.",["Tik hieronder Kopieer menu.","Open Amplify, ga naar Menu en tik Importeren.","Plak het menu, controleer de kolommen (categorie, product, prijs) en bevestig.","Kijk of alle categorieën kloppen. Afwijkingen verbeter je in Amplify zelf."],"menu"],
+ fr:["Mettre le menu dans Amplify","Le menu de Ba Fares est déjà dans cette app. Copiez-le une fois et importez-le, sans retaper.",["Touchez ci-dessous Copier le menu.","Ouvrez Amplify, allez dans Menu et touchez Importer.","Collez le menu, vérifiez les colonnes (catégorie, produit, prix) et confirmez.","Vérifiez les catégories. Corrigez le reste dans Amplify."],"menu"]},
+{id:"a3",ph:0,amp:"Économat et postes",
+ nl:["Plekken aanmaken: kelder en panden","De kelder maakt producten voor twee panden. Amplify moet die plekken kennen.",["Open Amplify, ga naar Économat et postes en tik Activer.","Hernoem de plekken: Kelder, Oud pand, Nieuw pand.","Verwijder of laat staan wat je niet gebruikt. Dat mag later."]],
+ fr:["Créer les lieux : sous-sol et locaux","Le sous-sol fait des produits pour deux locaux. Amplify doit connaître ces lieux.",["Ouvrez Amplify, allez dans Économat et postes et touchez Activer.","Renommez les lieux : Sous-sol, Ancien local, Nouveau local.","Gardez ou supprimez le reste. Cela peut attendre."]]},
+{id:"b1",ph:1,
+ nl:["Gesprek met Ba Fares (eerste dag)","Laat hem vertellen. Schrijf zijn eigen woorden op in het notitieveld hieronder.",["Stel de vragen hieronder één voor één.","Typ onder Mijn notities per vraag kort zijn antwoord.","Tik Klaar als alle vragen beantwoord zijn."],"","Wie werkt waar, en wie is de afgelopen jaren vertrokken?|Wanneer sluit welk pand precies, en wat denkt hij dat de reden is?|Wat maakt de kelder, voor wie, en wie beslist hoeveel?|Wat gaat er elke week mis, en wat gebeurt er dan?|Wie telt de kas en wie bestelt bij de leveranciers?|Welke producten zijn het belangrijkst voor hem en voor de klant?"],
+ fr:["Entretien avec Ba Fares (premier jour)","Laissez-le parler. Notez ses propres mots dans le champ de notes ci-dessous.",["Posez les questions ci-dessous une par une.","Tapez sous Mes notes sa réponse en quelques mots.","Touchez Fait quand toutes les questions ont une réponse."],"","Qui travaille où, et qui est parti ces dernières années ?|Quand exactement chaque local ferme-t-il, et quelle en est la raison selon lui ?|Que produit le sous-sol, pour qui, et qui décide des quantités ?|Qu'est-ce qui va mal chaque semaine, et que se passe-t-il alors ?|Qui compte la caisse et qui commande chez les fournisseurs ?|Quels produits comptent le plus pour lui et pour les clients ?"]},
+{id:"b2",ph:1,tab:"log",
+ nl:["Dag 1 tot 3: oud pand, uur voor uur","Je observeert van openen tot sluiten. Elk uur tien seconden in de Uurlog.",["Ga naar het oude pand voor het opent.","Tik Open Uurlog hieronder. Kies Ba Fares oud pand.","Log elk uur: open of dicht, aantal mensen, drukte.","Zorg dat er een vrijdag en een weekenddag bij zitten.","Klaar na drie dagen gelogd."],"tool"],
+ fr:["Jours 1 à 3 : ancien local, heure par heure","Vous observez de l'ouverture à la fermeture. Dix secondes par heure dans le journal.",["Allez à l'ancien local avant l'ouverture.","Touchez Ouvrir ci-dessous le Journal horaire. Choisissez l'ancien local.","Relevez chaque heure : ouvert ou fermé, nombre de personnes, affluence.","Incluez un vendredi et un jour de week-end.","Fait après trois jours relevés."],"tool"]},
+{id:"b3",ph:1,tab:"log",
+ nl:["Dag 4 tot 6: nieuw pand, zelfde methode","Dezelfde uren, zodat je de panden kunt vergelijken.",["Ga naar het nieuwe pand voor het opent.","Uurlog: kies Ba Fares nieuw pand.","Log dezelfde uren als in het oude pand.","Bij elke sluiting: kies de reden en noteer wie het besliste."],"tool"],
+ fr:["Jours 4 à 6 : nouveau local, même méthode","Mêmes heures, pour comparer les deux locaux.",["Allez au nouveau local avant l'ouverture.","Journal horaire : choisissez le nouveau local.","Relevez les mêmes heures que dans l'ancien local.","À chaque fermeture : choisissez la raison et notez qui a décidé."],"tool"]},
+{id:"b4",ph:1,tab:"flow",
+ nl:["Volg de kelder een hele productiedag","Zo zie je wat er echt naar de panden gaat.",["Wees in de kelder voor het werk begint.","Tik Open Kelder hieronder.","Noteer per levering: product, hoeveelheid, vertrektijd, aankomsttijd, wie droeg.","Vink Te laat aan als er iets te laat of te weinig kwam."],"tool"],
+ fr:["Suivre le sous-sol une journée complète","Vous verrez ce qui part vraiment vers les locaux.",["Soyez au sous-sol avant le début du travail.","Touchez Ouvrir ci-dessous le Sous-sol.","Notez par livraison : produit, quantité, départ, arrivée, qui a porté.","Cochez En retard si quelque chose est arrivé tard ou en quantité insuffisante."],"tool"]},
+{id:"c1",ph:2,amp:"Personnel",
+ nl:["Medewerkers in Amplify zetten","Amplify houdt personeel, uren en loon bij. Daar vul je het in.",["Open Amplify, ga naar Personnel en tik Ajouter.","Maak per medewerker één kaart: naam en rol.","Open Équipe en voeg het loon per uur of maand toe.","Vraag per persoon: kan hij of zij ook in het andere pand werken? Typ het in notities hieronder."]],
+ fr:["Saisir les employés dans Amplify","Amplify garde le personnel, les heures et les salaires. C'est là que vous saisissez.",["Ouvrez Amplify, allez dans Personnel et touchez Ajouter.","Créez une fiche par employé : nom et rôle.","Ouvrez Équipe et ajoutez le salaire horaire ou mensuel.","Demandez à chacun : peut-il aussi travailler dans l'autre local ? Notez ici ci-dessous."]]},
+{id:"c2",ph:2,amp:"Ingrédients",
+ nl:["Gesprek met de oudste koks en kelderploeg","Zij kennen de recepten. Eerst opschrijven hier, dan in Amplify.",["Stel de vragen hieronder.","Schrijf per recept: ingrediënten en hoeveelheden voor één portie, in notities.","Open Amplify, ga naar Ingrédients en vul ze in via Saisie rapide. Veel recepten? Gebruik Importer des recettes (Excel of CSV)."],"","Wat zet je op de lijst voor morgen en op basis waarvan?|Wat doe je als je te laat bent met een product?|Welke recepten staan alleen in jouw hoofd?|Wat gooi je weg, en hoeveel?|Wie draagt het naar de panden, en hoe laat?"],
+ fr:["Entretien avec les plus anciens cuisiniers et le sous-sol","Ils connaissent les recettes. D'abord ici, puis dans Amplify.",["Posez les questions ci-dessous.","Notez par recette : ingrédients et quantités pour une portion.","Ouvrez Amplify, allez dans Ingrédients et saisissez via Saisie rapide. Beaucoup de recettes ? Utilisez Importer des recettes (Excel ou CSV)."],"","Que prévoyez-vous pour demain et sur quelle base ?|Que faites-vous quand un produit est en retard ?|Quelles recettes ne sont que dans votre tête ?|Que jetez-vous, et combien ?|Qui porte vers les locaux, et à quelle heure ?"]},
+{id:"c3",ph:2,tab:"issues",
+ nl:["Gesprek met een ober en een kassier","Zij zien wat de eigenaar niet ziet.",["Stel de vragen hieronder.","Elk probleem dat je hoort: tik Open Problemen en voeg het toe met impact."],"tool","Wat is er vaak op voor de klant komt?|Wat vragen klanten waar we geen antwoord op hebben?|Hoe wordt de dag geteld en afgesloten?|Wanneer ben je alleen en wat gebeurt er dan?"],
+ fr:["Entretien avec un serveur et un caissier","Ils voient ce que le patron ne voit pas.",["Posez les questions ci-dessous.","Chaque problème entendu : touchez Ouvrir Problèmes et ajoutez-le avec son impact."],"tool","Qu'est-ce qui manque souvent avant l'arrivée du client ?|Que demandent les clients sans réponse possible ?|Comment la journée est-elle comptée et clôturée ?|Quand êtes-vous seul(e) et que se passe-t-il alors ?"]},
+{id:"c4",ph:2,amp:"Charges",
+ nl:["Vaste kosten in Amplify zetten","Zo rekent Amplify de marge en het break-even-punt per dag uit.",["Open Amplify, ga naar Charges.","Voeg toe: huur, lonen, CNSS/AMO, stroom, water, internet.","Vraag de eigenaar de bedragen. Weet hij het niet? Laat leeg en noteer het bij Problemen."]],
+ fr:["Saisir les charges fixes dans Amplify","Amplify calcule ainsi la marge et le seuil de rentabilité par jour.",["Ouvrez Amplify, allez dans Charges.","Ajoutez : loyer, salaires, CNSS/AMO, électricité, eau, internet.","Demandez les montants au patron. Il ne sait pas ? Laissez vide et notez-le dans Problèmes."]]},
+{id:"c5",ph:2,amp:"Inventaire",
+ nl:["Inkoop en voorraad in Amplify","Leveranciers en voorraad staan in Amplify, niet in deze app.",["Open Amplify, ga naar Inventaire.","Tel de voorraad van de kelder en noteer hem.","Voeg leveranciers toe met prijs, hoe vaak en wie bestelt."]],
+ fr:["Achats et stock dans Amplify","Fournisseurs et stock se trouvent dans Amplify, pas dans cette app.",["Ouvrez Amplify, allez dans Inventaire.","Comptez le stock du sous-sol et saisissez-le.","Ajoutez les fournisseurs avec prix, fréquence et qui commande."]]},
+{id:"d1",ph:3,tab:"data",
+ nl:["Gemiste omzet per gesloten uur berekenen","Zo wordt zichtbaar wat het sluiten kost.",["Tik Open Export hieronder.","Pas de aanname van 500 DH per uur aan met de echte cijfers van de eigenaar.","Lees het getal Geschatte gemiste omzet af en schrijf het in notities."],"tool"],
+ fr:["Calculer le chiffre perdu par heure fermée","Cela montre ce que coûtent les fermetures.",["Touchez Ouvrir Export ci-dessous.","Ajustez l'hypothèse de 500 DH par heure avec les vrais chiffres du patron.","Lisez le chiffre Chiffre d'affaires perdu estimé et notez-le ici."],"tool"]},
+{id:"d2",ph:3,tab:"issues",
+ nl:["Problemen sorteren op impact","Zoek de oorzaak achter de oorzaak.",["Tik Open Problemen hieronder.","Zet bij elk probleem de impact: Laag, Midden of Hoog.","Kies de drie hoogste. Dat zijn je voorstellen voor het rapport."],"tool"],
+ fr:["Trier les problèmes par impact","Cherchez la cause de la cause.",["Touchez Ouvrir Problèmes ci-dessous.","Donnez à chaque problème son impact : Faible, Moyen ou Élevé.","Choisissez les trois plus hauts. Ce sont vos propositions pour le rapport."],"tool"]},
+{id:"d3",ph:3,amp:"Ventes",
+ nl:["Weekrapport maken en bespreken","Cijfers uit Amplify, observaties uit deze app.",["Open Amplify, ga naar Ventes en Marges en noteer de belangrijkste cijfers.","Tik Open Export hieronder en kopieer de CSV van uurlog, kelder en problemen.","Schrijf per proces: wat zag je, wat stel je voor.","Bespreek het met Ba Fares."],"tool"],
+ fr:["Rédiger le rapport de la semaine et le présenter","Chiffres d'Amplify, observations de cette app.",["Ouvrez Amplify, allez dans Ventes et Marges et notez les chiffres clés.","Touchez Ouvrir Export ci-dessous et copiez les CSV du journal, du sous-sol et des problèmes.","Écrivez par processus : ce que vous avez vu, ce que vous proposez.","Présentez-le à Ba Fares."],"tool"]}
 ];
 var PH={nl:["Voorbereiding","Week 1: observeren","Gesprekken","Verbinden en rapport"],fr:["Préparation","Semaine 1 : observer","Entretiens","Relier et rapporter"]};
 var START=new Date("2026-11-30T00:00:00");
@@ -228,7 +228,7 @@ waiter:["Qu'est-ce qui manque souvent avant l'arrivée du client ?","Que demande
 cashier:["Comment comptez-vous la journée et que se passe-t-il en cas d'écart ?","Quels produits se vendent le plus, et à quelle heure ?"]}};
 /* ---------- staat ---------- */
 var KEY="bafares-decouverte-v1",mem=null;
-function blank(){return{lang:"nl",steps:{},logs:[],staff:[],flows:[],issues:[],menu:seed(),buys:[],cash:[],talks:[],loss:500,site:"old"}}
+function blank(){return{lang:"nl",steps:{},logs:[],staff:[],flows:[],issues:[],amp:"",view:null,menu:seed(),buys:[],cash:[],talks:[],loss:500,site:"old"}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return Object.assign(blank(),JSON.parse(r))}catch(e){}return mem||blank()}
 var S=load();
 function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -247,7 +247,6 @@ function opts(map,sel){return Object.keys(map).map(function(k){return '<option v
 var ICON={
 guide:'<svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h6"/><path d="m16 16 2 2 4-4"/></svg>',
 log:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-team:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.6 3 5"/></svg>',
 flow:'<svg viewBox="0 0 24 24"><path d="M12 3v14"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>',
 issues:'<svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 18v.5"/></svg>',
 data:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
@@ -259,7 +258,7 @@ function go(k){tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}render();
 function render(){
   $("#lang-nl").setAttribute("aria-pressed",lg()==="nl");$("#lang-fr").setAttribute("aria-pressed",lg()==="fr");
   document.documentElement.lang=lg();renderTabs();
-  $("#view").innerHTML=({guide:vGuide,menu:vMenu,log:vLog,team:vTeam,flow:vFlow,buy:vBuy,cash:vCash,talk:vTalk,issues:vIssues,data:vData})[tab]();
+  $("#view").innerHTML=({guide:vGuide,log:vLog,flow:vFlow,issues:vIssues,data:vData})[tab]();
   bind();
 }
 
@@ -281,27 +280,34 @@ function nudges(){
   if(!S.flows.length&&S.logs.length>5)a.push(t("n_flow"));
   return a;
 }
-function stepBody(s,full){
-  var c=s[lg()],ns=S.steps[s.id]||{},qs=c[2]?c[2].split("|"):[];
-  return '<div class="step'+(ns.done?" done":"")+'"><input type="checkbox" data-done="'+s.id+'" aria-label="'+esc(t("mark_done"))+'"'+(ns.done?" checked":"")+'><div style="min-width:0;flex:1"><h3>'+esc(c[0])+"</h3>"+
-   (full?'<p class="small muted" style="margin-top:4px">'+esc(c[1])+"</p>":"")+
-   (qs.length?"<details"+(full?" open":"")+"><summary>"+esc(t("questions"))+" ("+qs.length+")</summary><ul class=\"q small\">"+qs.map(function(q){return"<li>"+esc(q)+"</li>"}).join("")+"</ul></details>":"")+
-   (full?'<div style="margin-top:8px"><label for="n-'+s.id+'">'+esc(t("notes"))+'</label><textarea id="n-'+s.id+'" data-note="'+s.id+'">'+esc(ns.note||"")+"</textarea></div>":"")+
-   '<div style="margin-top:8px"><button type="button" class="btn ghost sm" data-go="'+s.tab+'">'+esc(t("open_tab"))+": "+esc(L[lg()].tabs[s.tab])+"</button></div></div></div>";
-}
+function sIdx(id){for(var i=0;i<STEPS.length;i++)if(STEPS[i].id===id)return i;return 0}
+function curStep(){if(S.view)return STEPS[sIdx(S.view)];return nextStep()||STEPS[STEPS.length-1]}
+function acts(s){return(S.steps[s.id]||{}).a||[]}
+function stepDone(s){return(S.steps[s.id]||{}).done}
+function menuCsv(){var r=["Catégorie;Produit;Prix"];S.menu.forEach(function(m){r.push([m.cat,m.name,m.price].join(";"))});return r.join("\n")}
+var UI={nl:{step:"Stap",of:"van",doNow:"Doe nu",back:"Vorige",nextBtn:"Klaar, naar de volgende stap",left:"Vink eerst alles af hierboven.",openAmp:"Open Amplify",ampPath:"In Amplify ga je naar",ampMissing:"Zet eerst het adres van Amplify bij stap 1.",urlLbl:"Adres van Amplify",urlSave:"Bewaar",copyMenu:"Kopieer menu",menuN:"producten",all:"Alle stappen",finish:"Alles is af. Goed gedaan.",tool:"Open",qs:"Vragen om te stellen"},
+fr:{step:"Étape",of:"sur",doNow:"À faire maintenant",back:"Précédent",nextBtn:"Fait, étape suivante",left:"Cochez d'abord tout ci-dessus.",openAmp:"Ouvrir Amplify",ampPath:"Dans Amplify, allez à",ampMissing:"Saisissez d'abord l'adresse d'Amplify à l'étape 1.",urlLbl:"Adresse d'Amplify",urlSave:"Enregistrer",copyMenu:"Copier le menu",menuN:"produits",all:"Toutes les étapes",finish:"Tout est fini. Bravo.",tool:"Ouvrir",qs:"Questions à poser"}};
+function u(k){return UI[lg()][k]}
+function ampUrl(){var x=(S.amp||"").trim();if(!x)return"";return/^https?:\/\//.test(x)?x:"https://"+x}
 function vGuide(){
-  var done=STEPS.filter(function(s){return(S.steps[s.id]||{}).done}).length,pct=Math.round(done/STEPS.length*100),n=nextStep();
-  var h='<h1>'+esc(lg()==="nl"?"Leer de zaak kennen":"Découvrir l'établissement")+'</h1><p class="muted">'+esc(dayInfo())+"</p>";
-  h+='<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between;gap:8px;margin-bottom:8px"><b>'+esc(t("progress"))+'</b><span class="muted" style="text-align:right">'+done+" / "+STEPS.length+" "+esc(t("steps_done"))+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
-  var nd=nudges();
-  if(nd.length)h+='<div class="stack" style="margin-top:12px">'+nd.map(function(x){return'<div class="nudge small">'+esc(x)+"</div>"}).join("")+"</div>";
-  h+='<h2>'+esc(t("now"))+"</h2>";
-  h+=n?'<div class="hero"><div class="tag">'+esc(t("next"))+" · "+esc(PH[lg()][n.ph])+"</div><div style=\"margin-top:8px\">"+stepBody(n,true)+"</div></div>":'<div class="hero"><p>'+esc(t("all_done"))+"</p></div>";
-  for(var p=0;p<4;p++){
-    var list=STEPS.filter(function(s){return s.ph===p&&(!n||s.id!==n.id)});
-    if(!list.length)continue;
-    h+="<h2>"+esc(PH[lg()][p])+'</h2><div class="card stack">'+list.map(function(s){return stepBody(s,false)}).join("")+"</div>";
-  }
+  var i=sIdx(curStep().id),s=STEPS[i],c=s[lg()],ad=acts(s),all=c[2].every(function(_,k){return ad[k]}),qs=c[4]?c[4].split("|"):[],kind=c[3]||"";
+  var done=STEPS.filter(stepDone).length,pct=Math.round(done/STEPS.length*100);
+  var h='<p class="muted small" style="margin:14px 0 6px">'+esc(dayInfo())+'</p>';
+  h+='<div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="hero" style="margin-top:12px"><div class="tag">'+esc(u("step"))+" "+(i+1)+" "+esc(u("of"))+" "+STEPS.length+" · "+esc(PH[lg()][s.ph])+'</div>';
+  h+='<h1 style="margin-top:6px">'+esc(c[0])+'</h1><p class="muted">'+esc(c[1])+"</p>";
+  h+='<h2 style="margin-top:14px">'+esc(u("doNow"))+'</h2><div class="stack">'+c[2].map(function(a,k){return'<label class="step" style="color:var(--ink);font-size:15px;font-weight:500;margin:0"><input type="checkbox" data-act="'+s.id+":"+k+'"'+(ad[k]?" checked":"")+'><span><b>'+(k+1)+".</b> "+esc(a)+"</span></label>"}).join("")+"</div>";
+  if(s.amp){var url=ampUrl();h+='<div class="card" style="margin-top:12px"><div class="small muted">'+esc(u("ampPath"))+'</div><b>Amplify → '+esc(s.amp)+'</b><div style="margin-top:8px">'+(url?'<a class="btn" style="display:inline-block;text-decoration:none" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(u("openAmp"))+" ↗</a>":'<span class="small muted">'+esc(u("ampMissing"))+"</span>")+"</div></div>"}
+  if(kind==="url"){h+='<div class="card" style="margin-top:12px"><label for="amp-url">'+esc(u("urlLbl"))+'</label><input id="amp-url" type="url" inputmode="url" placeholder="https://" value="'+esc(S.amp||"")+'"><div style="margin-top:8px"><button type="button" class="btn sm" id="amp-save">'+esc(u("urlSave"))+"</button></div></div>"}
+  if(kind==="menu"){h+='<div class="card" style="margin-top:12px"><b>'+S.menu.length+" "+esc(u("menuN"))+'</b><div style="margin-top:8px"><button type="button" class="btn sm" data-copymenu="1">'+esc(u("copyMenu"))+"</button></div></div>"}
+  if(s.tab&&kind!=="url"){h+='<div style="margin-top:12px"><button type="button" class="btn ghost" data-go="'+s.tab+'">'+esc(u("tool"))+": "+esc(L[lg()].tabs[s.tab])+"</button></div>"}
+  if(qs.length)h+='<details open><summary>'+esc(u("qs"))+" ("+qs.length+')</summary><ul class="q small">'+qs.map(function(q){return"<li>"+esc(q)+"</li>"}).join("")+"</ul></details>";
+  if(qs.length||s.amp||s.tab==="log"){var ns=S.steps[s.id]||{};h+='<div style="margin-top:10px"><label for="n-'+s.id+'">'+esc(t("notes"))+'</label><textarea id="n-'+s.id+'" data-note="'+s.id+'">'+esc(ns.note||"")+"</textarea></div>"}
+  h+='<div class="row" style="margin-top:14px">'+(i>0?'<button type="button" class="btn ghost" data-jump="'+STEPS[i-1].id+'" style="flex:0 0 auto">← '+esc(u("back"))+"</button>":"")+'<button type="button" class="btn" data-next="'+s.id+'"'+(all?"":" disabled style=\"opacity:.45\"")+">"+esc(u("nextBtn"))+" →</button></div>";
+  if(!all)h+='<p class="small muted" style="margin:6px 0 0">'+esc(u("left"))+"</p>";
+  h+="</div>";
+  if(done===STEPS.length)h+='<div class="nudge" style="margin-top:12px">'+esc(u("finish"))+"</div>";
+  h+='<details style="margin-top:16px"><summary>'+esc(u("all"))+' ('+done+"/"+STEPS.length+')</summary><div class="stack" style="margin-top:8px">'+STEPS.map(function(x,k){return'<button type="button" class="btn ghost sm" style="text-align:left'+(x.id===s.id?";border-color:var(--brand)":"")+'" data-jump="'+x.id+'">'+(stepDone(x)?"✓ ":"")+(k+1)+". "+esc(x[lg()][0])+"</button>"}).join("")+"</div></details>";
   return h;
 }
 
@@ -488,7 +494,7 @@ function download(name,txt){
 }
 var resetArmed=false;
 function bind(){
-  var v=$("#view");
+  var v=$("#view"),l;
   [].forEach.call(v.querySelectorAll(".chips"),function(g){
     g.addEventListener("click",function(e){
       var b=e.target.closest(".chip");if(!b)return;
@@ -499,6 +505,11 @@ function bind(){
     });
   });
   [].forEach.call(v.querySelectorAll("[data-go]"),function(b){b.addEventListener("click",function(){go(b.dataset.go)})});
+  [].forEach.call(v.querySelectorAll("[data-act]"),function(c){c.addEventListener("change",function(){var p=c.dataset.act.split(":"),st=S.steps[p[0]]=S.steps[p[0]]||{};st.a=st.a||[];st.a[+p[1]]=c.checked;save();render()})});
+  [].forEach.call(v.querySelectorAll("[data-next]"),function(b){b.addEventListener("click",function(){var id=b.dataset.next,st=S.steps[id]=S.steps[id]||{};st.done=true;var i=sIdx(id);S.view=null;if(i<STEPS.length-1)S.view=STEPS[i+1].id;save();render();window.scrollTo(0,0)})});
+  [].forEach.call(v.querySelectorAll("[data-jump]"),function(b){b.addEventListener("click",function(){S.view=b.dataset.jump;save();render();window.scrollTo(0,0)})});
+  [].forEach.call(v.querySelectorAll("[data-copymenu]"),function(b){b.addEventListener("click",function(){copyText(menuCsv())})});
+  if((l=$("#amp-save"))){l.addEventListener("click",function(){S.amp=$("#amp-url").value.trim();save();toast(t("saved"));render()})}
   [].forEach.call(v.querySelectorAll("[data-done]"),function(c){c.addEventListener("change",function(){var s=S.steps[c.dataset.done]=S.steps[c.dataset.done]||{};s.done=c.checked;save();render()})});
   [].forEach.call(v.querySelectorAll("[data-note]"),function(c){c.addEventListener("change",function(){var s=S.steps[c.dataset.note]=S.steps[c.dataset.note]||{};s.note=c.value;save()})});
   [].forEach.call(v.querySelectorAll("[data-del]"),function(b){b.addEventListener("click",function(){var p=b.dataset.del.split(":");S[p[0]]=S[p[0]].filter(function(x){return x.id!==p[1]});save();render()})});
@@ -532,7 +543,6 @@ function bind(){
       save();toast(t("saved"));render();
     });
 })(f_f_iss);}
-  var l;
   [].forEach.call(v.querySelectorAll("[data-mp]"),function(el){el.addEventListener("change",function(){var p=el.dataset.mp.split(":"),it=S.menu.filter(function(x){return x.id===p[0]})[0];if(it){it[p[1]]=el.value;save()}})});
   onSub("#f-menu",function(){S.menu.push({id:uid(),cat:$("#m-cat").value,name:$("#m-name").value,price:+$("#m-price").value||0,place:"",cost:"",recipe:""})});
   onSub("#f-buy",function(f){S.buys.push({id:uid(),supplier:$("#b-sup").value,what:$("#b-what").value,freq:$("#b-freq").value,price:$("#b-price").value,pay:groupVal(f,"xp"),who:$("#b-who").value,for:$("#b-for").value,note:$("#b-note").value})});
